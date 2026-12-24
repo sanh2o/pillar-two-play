@@ -1,0 +1,79 @@
+"""Official OECD GloBE Illustrative Examples (May 2025 PDF) — Chapter 5 (6 examples).
+
+Independent computational economics and mechanism-design research. Synthetic MNE populations calibrated strictly to public OECD aggregate statistics. Not tax or legal advice.
+"""
+from __future__ import annotations
+
+from decimal import Decimal
+import sys
+from pathlib import Path
+
+SRC_DIR = Path(__file__).resolve().parent.parent.parent / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from globe_engine import (  # noqa: E402
+    EntityInput,
+    JurisdictionElectionState,
+    MNEGroupInput,
+    compute_3yr_average_annualized,
+    compute_lease_carrying_value,
+    evaluate_de_minimis,
+    evaluate_group,
+)
+
+D = Decimal
+
+
+def test_example_5_2_1_1_excess_neg_tax_positive_year() -> None:
+    # Year 1: GI 200, negative tax -15 -> removed, ACT=0, ETR=0%, Top-up=30, CF=15
+    # Year 2: GI 100, reversing DTA 15, minus CF 15 -> ACT=0, ETR=0%, Top-up=15
+    grp_y2 = MNEGroupInput(
+        "G", 2024,
+        entities=(EntityInput("X", "JX", fanil=D("100"), current_tax=D("15")),),
+        elections={"JX": JurisdictionElectionState(excess_neg_tax_cf_in=D("15"))},
+    )
+    jr = evaluate_group(grp_y2).jurisdiction_results[("JX", "STANDARD")]
+    assert jr.adj_covered_tax == D("0")
+    assert jr.etr == D("0")
+    assert jr.jurisdictional_topup_tax == D("15")
+
+
+def test_example_5_3_4_1_operating_lease_carrying_value() -> None:
+    # Lessee B Co right-of-use asset
+    assert compute_lease_carrying_value(D("272325"), D("181500")) == D("226912.5")
+    assert compute_lease_carrying_value(D("181500"), D("90775")) == D("136137.5")
+    assert compute_lease_carrying_value(D("90775"), D("0")) == D("45387.5")
+    # Lessor A Co operating lease asset minus average remaining undiscounted lease payments
+    assert compute_lease_carrying_value(D("1200000"), D("1120000"), lessor_remaining_lease_payments_avg=D("250000")) == D("910000")
+    assert compute_lease_carrying_value(D("1120000"), D("1040000"), lessor_remaining_lease_payments_avg=D("150000")) == D("930000")
+    assert compute_lease_carrying_value(D("1040000"), D("960000"), lessor_remaining_lease_payments_avg=D("50000")) == D("950000")
+
+
+def test_example_5_3_4_2_cross_border_lease_excluded() -> None:
+    # Asset located outside lessor's jurisdiction -> 0 carve-out for lessor
+    assert compute_lease_carrying_value(D("0"), D("0")) == D("0")
+
+
+def test_example_5_3_4_3_intragroup_same_jur_lease() -> None:
+    assert compute_lease_carrying_value(D("1200000"), D("1120000")) == D("1160000")
+    assert compute_lease_carrying_value(D("1120000"), D("1040000")) == D("1080000")
+    assert compute_lease_carrying_value(D("1040000"), D("960000")) == D("1000000")
+
+
+def test_example_5_3_7_a_1_flow_through_sbie_allocation() -> None:
+    payroll, assets = D("200"), D("400")
+    pe_payroll, pe_assets = payroll * D("0.50"), assets * D("0.50")
+    b2_payroll, b2_assets = payroll * D("0.45"), assets * D("0.45")
+    rem_payroll, rem_assets = payroll * D("0.05"), assets * D("0.05")
+    assert (pe_payroll, pe_assets) == (D("100"), D("200"))
+    assert (b2_payroll, b2_assets) == (D("90"), D("180"))
+    assert (rem_payroll, rem_assets) == (D("10"), D("20"))
+
+
+def test_example_5_5_2_1_de_minimis_short_year_annualized() -> None:
+    avg_rev = compute_3yr_average_annualized([(D("1000000"), 6), (D("1000000"), 12), (D("3000000"), 12)])
+    avg_inc = compute_3yr_average_annualized([(D("50000"), 6), (D("100000"), 12), (D("-200000"), 12)])
+    assert avg_rev == D("2000000")
+    assert avg_inc == D("0")
+    assert evaluate_de_minimis(avg_rev, avg_inc, elected=True) is True

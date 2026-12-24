@@ -1,0 +1,1654 @@
+{
+  "generated_at_utc": "2026-12-24T21:18:18Z",
+  "prereg_sha256": "96542fd00ee7780b841e8f66ceed0d3fb79e2f447d46fae4481b4a365b5d6da0",
+  "elapsed_s": 670.93,
+  "n_mnes_full": 250000,
+  "n_jurisdictions": 55,
+  "decimal_spotcheck_max_rel_err": 2.2615087133263054e-16,
+  "baselines": {
+    "pre_globe_2024": {
+      "metrics": {
+        "local_cit_b": 1611.434,
+        "qdmtt_rev_b": 0.0,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 0.0,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1611.434,
+        "net_gain_vs_pre_globe_b": 0.0,
+        "retention_vs_static_pct": 0.0,
+        "erosion_vs_static_pct": 100.0
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 859.411,
+          "local_cit_b": 859.411,
+          "topup_rev_b": 0.0,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 3324.358,
+          "delta_payroll_b": 0.0,
+          "delta_assets_b": 0.0
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 126.284,
+          "local_cit_b": 126.284,
+          "topup_rev_b": 0.0,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 909.303,
+          "delta_payroll_b": 0.0,
+          "delta_assets_b": 0.0
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 625.739,
+          "local_cit_b": 625.739,
+          "topup_rev_b": 0.0,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 2843.629,
+          "delta_payroll_b": 0.0,
+          "delta_assets_b": 0.0
+        }
+      }
+    },
+    "static_globe_2024": {
+      "metrics": {
+        "local_cit_b": 1611.434,
+        "qdmtt_rev_b": 59.709,
+        "iir_rev_b": 19.036,
+        "utpr_rev_b": 20.362,
+        "total_topup_b": 99.107,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1710.541,
+        "net_gain_vs_pre_globe_b": 99.107,
+        "retention_vs_static_pct": 100.0,
+        "erosion_vs_static_pct": 0.0
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 893.837,
+          "local_cit_b": 859.411,
+          "topup_rev_b": 34.426,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 3324.358,
+          "delta_payroll_b": 0.0,
+          "delta_assets_b": 0.0
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 182.138,
+          "local_cit_b": 126.284,
+          "topup_rev_b": 55.853,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 909.303,
+          "delta_payroll_b": 0.0,
+          "delta_assets_b": 0.0
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 634.566,
+          "local_cit_b": 625.739,
+          "topup_rev_b": 8.828,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 2843.629,
+          "delta_payroll_b": 0.0,
+          "delta_assets_b": 0.0
+        }
+      }
+    },
+    "static_globe_2033": {
+      "metrics": {
+        "local_cit_b": 1611.434,
+        "qdmtt_rev_b": 70.426,
+        "iir_rev_b": 23.42,
+        "utpr_rev_b": 27.697,
+        "total_topup_b": 121.543,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1732.977,
+        "net_gain_vs_pre_globe_b": 121.543,
+        "retention_vs_static_pct": 100.0,
+        "erosion_vs_static_pct": 0.0
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 905.204,
+          "local_cit_b": 859.411,
+          "topup_rev_b": 45.793,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 3324.358,
+          "delta_payroll_b": 0.0,
+          "delta_assets_b": 0.0
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 190.752,
+          "local_cit_b": 126.284,
+          "topup_rev_b": 64.468,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 909.303,
+          "delta_payroll_b": 0.0,
+          "delta_assets_b": 0.0
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 637.022,
+          "local_cit_b": 625.739,
+          "topup_rev_b": 11.283,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 2843.629,
+          "delta_payroll_b": 0.0,
+          "delta_assets_b": 0.0
+        }
+      }
+    },
+    "corp_br_low_2024": {
+      "metrics": {
+        "local_cit_b": 1481.737,
+        "qdmtt_rev_b": 79.938,
+        "iir_rev_b": 24.692,
+        "utpr_rev_b": 24.936,
+        "total_topup_b": 129.566,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1611.303,
+        "net_gain_vs_pre_globe_b": -0.131,
+        "retention_vs_static_pct": -0.13,
+        "erosion_vs_static_pct": 100.13
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 817.337,
+          "local_cit_b": 772.042,
+          "topup_rev_b": 45.294,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 3153.302,
+          "delta_payroll_b": -9.021,
+          "delta_assets_b": -18.54
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 216.58,
+          "local_cit_b": 144.351,
+          "topup_rev_b": 72.229,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1168.74,
+          "delta_payroll_b": 11.095,
+          "delta_assets_b": 28.3
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 577.386,
+          "local_cit_b": 565.344,
+          "topup_rev_b": 12.042,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 2755.248,
+          "delta_payroll_b": -2.074,
+          "delta_assets_b": -9.76
+        }
+      }
+    },
+    "corp_br_low_2033": {
+      "metrics": {
+        "local_cit_b": 1485.143,
+        "qdmtt_rev_b": 89.855,
+        "iir_rev_b": 29.167,
+        "utpr_rev_b": 33.515,
+        "total_topup_b": 152.537,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1637.68,
+        "net_gain_vs_pre_globe_b": 26.246,
+        "retention_vs_static_pct": 21.59,
+        "erosion_vs_static_pct": 78.41
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 832.178,
+          "local_cit_b": 774.472,
+          "topup_rev_b": 57.706,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 3161.951,
+          "delta_payroll_b": -4.759,
+          "delta_assets_b": -12.741
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 223.948,
+          "local_cit_b": 143.677,
+          "topup_rev_b": 80.271,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1154.79,
+          "delta_payroll_b": 5.65,
+          "delta_assets_b": 18.063
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 581.554,
+          "local_cit_b": 566.994,
+          "topup_rev_b": 14.56,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 2760.549,
+          "delta_payroll_b": -0.891,
+          "delta_assets_b": -5.321
+        }
+      }
+    },
+    "corp_br_central_2024": {
+      "metrics": {
+        "local_cit_b": 1538.562,
+        "qdmtt_rev_b": 69.921,
+        "iir_rev_b": 21.825,
+        "utpr_rev_b": 22.584,
+        "total_topup_b": 114.329,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1652.891,
+        "net_gain_vs_pre_globe_b": 41.457,
+        "retention_vs_static_pct": 41.83,
+        "erosion_vs_static_pct": 58.17
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 850.49,
+          "local_cit_b": 810.679,
+          "topup_rev_b": 39.811,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 3238.118,
+          "delta_payroll_b": -2.237,
+          "delta_assets_b": -4.823
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 199.534,
+          "local_cit_b": 135.446,
+          "topup_rev_b": 64.088,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1039.844,
+          "delta_payroll_b": 2.783,
+          "delta_assets_b": 7.53
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 602.867,
+          "local_cit_b": 592.437,
+          "topup_rev_b": 10.43,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 2799.328,
+          "delta_payroll_b": -0.545,
+          "delta_assets_b": -2.707
+        }
+      }
+    },
+    "corp_br_central_2033": {
+      "metrics": {
+        "local_cit_b": 1541.27,
+        "qdmtt_rev_b": 80.043,
+        "iir_rev_b": 26.25,
+        "utpr_rev_b": 30.512,
+        "total_topup_b": 136.805,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1678.075,
+        "net_gain_vs_pre_globe_b": 66.642,
+        "retention_vs_static_pct": 54.83,
+        "erosion_vs_static_pct": 45.17
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 864.264,
+          "local_cit_b": 812.602,
+          "topup_rev_b": 51.662,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 3244.074,
+          "delta_payroll_b": -1.184,
+          "delta_assets_b": -3.354
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 207.201,
+          "local_cit_b": 134.958,
+          "topup_rev_b": 72.243,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1030.535,
+          "delta_payroll_b": 1.415,
+          "delta_assets_b": 4.827
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 606.61,
+          "local_cit_b": 593.71,
+          "topup_rev_b": 12.9,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 2802.68,
+          "delta_payroll_b": -0.231,
+          "delta_assets_b": -1.473
+        }
+      }
+    },
+    "corp_br_high_2024": {
+      "metrics": {
+        "local_cit_b": 1579.216,
+        "qdmtt_rev_b": 63.939,
+        "iir_rev_b": 20.184,
+        "utpr_rev_b": 21.277,
+        "total_topup_b": 105.4,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1684.616,
+        "net_gain_vs_pre_globe_b": 73.182,
+        "retention_vs_static_pct": 73.84,
+        "erosion_vs_static_pct": 26.16
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 874.426,
+          "local_cit_b": 837.784,
+          "topup_rev_b": 36.642,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 3287.943,
+          "delta_payroll_b": -0.708,
+          "delta_assets_b": -1.565
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 189.405,
+          "local_cit_b": 130.131,
+          "topup_rev_b": 59.274,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 963.953,
+          "delta_payroll_b": 0.887,
+          "delta_assets_b": 2.488
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 620.784,
+          "local_cit_b": 611.301,
+          "topup_rev_b": 9.484,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 2825.393,
+          "delta_payroll_b": -0.179,
+          "delta_assets_b": -0.924
+        }
+      }
+    },
+    "corp_br_high_2033": {
+      "metrics": {
+        "local_cit_b": 1580.514,
+        "qdmtt_rev_b": 74.414,
+        "iir_rev_b": 24.595,
+        "utpr_rev_b": 28.861,
+        "total_topup_b": 127.87,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1708.384,
+        "net_gain_vs_pre_globe_b": 96.95,
+        "retention_vs_static_pct": 79.77,
+        "erosion_vs_static_pct": 20.23
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 886.926,
+          "local_cit_b": 838.698,
+          "topup_rev_b": 48.228,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 3290.61,
+          "delta_payroll_b": -0.376,
+          "delta_assets_b": -1.1
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 197.601,
+          "local_cit_b": 129.909,
+          "topup_rev_b": 67.692,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 959.791,
+          "delta_payroll_b": 0.453,
+          "delta_assets_b": 1.608
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 623.856,
+          "local_cit_b": 611.907,
+          "topup_rev_b": 11.95,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 2826.888,
+          "delta_payroll_b": -0.077,
+          "delta_assets_b": -0.508
+        }
+      }
+    }
+  },
+  "three_solver_crosscheck": {
+    "IBR_FictitiousPlay": {
+      "eps_nash_pct": 0.045412,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "iterations": 3,
+      "history_eps": [
+        6.82371,
+        2.66492,
+        0.05164
+      ],
+      "metrics": {
+        "local_cit_b": 1357.311,
+        "qdmtt_rev_b": 583.897,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 583.897,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1941.208,
+        "net_gain_vs_pre_globe_b": 329.774,
+        "retention_vs_static_pct": 332.75,
+        "erosion_vs_static_pct": -232.75
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 962.274,
+          "local_cit_b": 740.199,
+          "topup_rev_b": 222.075,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5408.041,
+          "delta_payroll_b": -3.11,
+          "delta_assets_b": -6.894
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 279.921,
+          "local_cit_b": 82.077,
+          "topup_rev_b": 197.845,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1548.591,
+          "delta_payroll_b": 3.2,
+          "delta_assets_b": 7.685
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 699.013,
+          "local_cit_b": 535.036,
+          "topup_rev_b": 163.977,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4445.751,
+          "delta_payroll_b": -0.09,
+          "delta_assets_b": -0.791
+        }
+      }
+    },
+    "Evolutionary_SelfPlay": {
+      "eps_nash_pct": 0.0,
+      "worst_jur_iso3": "USA",
+      "converged": true,
+      "iterations": 6,
+      "history_eps": [
+        87.81164,
+        111.38705,
+        102.05437,
+        6.82356,
+        2.66471,
+        0.0
+      ],
+      "metrics": {
+        "local_cit_b": 1357.765,
+        "qdmtt_rev_b": 583.354,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 583.354,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1941.119,
+        "net_gain_vs_pre_globe_b": 329.685,
+        "retention_vs_static_pct": 332.66,
+        "erosion_vs_static_pct": -232.66
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 962.233,
+          "local_cit_b": 739.902,
+          "topup_rev_b": 222.331,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5408.818,
+          "delta_payroll_b": -3.102,
+          "delta_assets_b": -6.877
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 279.915,
+          "local_cit_b": 82.932,
+          "topup_rev_b": 196.983,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1548.483,
+          "delta_payroll_b": 3.193,
+          "delta_assets_b": 7.676
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 698.971,
+          "local_cit_b": 534.931,
+          "topup_rev_b": 164.04,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4445.662,
+          "delta_payroll_b": -0.092,
+          "delta_assets_b": -0.799
+        }
+      }
+    },
+    "Differentiable_Relaxation": {
+      "eps_nash_pct": 0.0,
+      "worst_jur_iso3": "USA",
+      "converged": true,
+      "iterations": 6,
+      "history_eps": [
+        3.27336,
+        0.0
+      ],
+      "metrics": {
+        "local_cit_b": 1350.82,
+        "qdmtt_rev_b": 588.037,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 588.037,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1938.857,
+        "net_gain_vs_pre_globe_b": 327.424,
+        "retention_vs_static_pct": 330.37,
+        "erosion_vs_static_pct": -230.37
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 961.489,
+          "local_cit_b": 738.107,
+          "topup_rev_b": 223.382,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5414.54,
+          "delta_payroll_b": -3.113,
+          "delta_assets_b": -6.795
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 279.653,
+          "local_cit_b": 81.134,
+          "topup_rev_b": 198.52,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1544.984,
+          "delta_payroll_b": 3.2,
+          "delta_assets_b": 7.514
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 697.715,
+          "local_cit_b": 531.58,
+          "topup_rev_b": 166.135,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4451.08,
+          "delta_payroll_b": -0.087,
+          "delta_assets_b": -0.719
+        }
+      }
+    }
+  },
+  "core_grid": {
+    "low_lam0.0_fy2024": {
+      "regime": "low",
+      "lam": 0.0,
+      "fiscal_year": 2024,
+      "eps_nash_pct": 0.01971,
+      "worst_jur_iso3": "COL",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1279.756,
+        "qdmtt_rev_b": 641.704,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 641.704,
+        "qrtc_outlay_b": 42.286,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1879.174,
+        "net_gain_vs_pre_globe_b": 267.74,
+        "retention_vs_static_pct": 270.15,
+        "erosion_vs_static_pct": -170.15
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 925.504,
+          "local_cit_b": 691.045,
+          "topup_rev_b": 239.465,
+          "qrtc_outlay_b": 5.006,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5299.627,
+          "delta_payroll_b": -12.171,
+          "delta_assets_b": -25.728
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 276.677,
+          "local_cit_b": 85.516,
+          "topup_rev_b": 216.242,
+          "qrtc_outlay_b": 25.08,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1673.769,
+          "delta_payroll_b": 12.4,
+          "delta_assets_b": 28.067
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 676.992,
+          "local_cit_b": 503.195,
+          "topup_rev_b": 185.997,
+          "qrtc_outlay_b": 12.2,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4446.817,
+          "delta_payroll_b": -0.229,
+          "delta_assets_b": -2.339
+        }
+      },
+      "mean_cit_eq": 0.1399,
+      "mean_qrtc_eq": 0.0108,
+      "qdmtt_count_eq": 55
+    },
+    "low_lam0.0_fy2033": {
+      "regime": "low",
+      "lam": 0.0,
+      "fiscal_year": 2033,
+      "eps_nash_pct": 0.058576,
+      "worst_jur_iso3": "MEX",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1192.889,
+        "qdmtt_rev_b": 806.099,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 806.099,
+        "qrtc_outlay_b": 99.73,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1899.258,
+        "net_gain_vs_pre_globe_b": 287.824,
+        "retention_vs_static_pct": 236.81,
+        "erosion_vs_static_pct": -136.81
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 933.218,
+          "local_cit_b": 653.548,
+          "topup_rev_b": 308.16,
+          "qrtc_outlay_b": 28.49,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5276.535,
+          "delta_payroll_b": -7.1,
+          "delta_assets_b": -17.474
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 280.31,
+          "local_cit_b": 74.289,
+          "topup_rev_b": 252.776,
+          "qrtc_outlay_b": 46.756,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1733.65,
+          "delta_payroll_b": 6.135,
+          "delta_assets_b": 17.351
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 685.73,
+          "local_cit_b": 465.051,
+          "topup_rev_b": 245.163,
+          "qrtc_outlay_b": 24.484,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4410.027,
+          "delta_payroll_b": 0.965,
+          "delta_assets_b": 0.123
+        }
+      },
+      "mean_cit_eq": 0.116,
+      "mean_qrtc_eq": 0.0204,
+      "qdmtt_count_eq": 55
+    },
+    "low_lam0.25_fy2024": {
+      "regime": "low",
+      "lam": 0.25,
+      "fiscal_year": 2024,
+      "eps_nash_pct": 0.022648,
+      "worst_jur_iso3": "FRA",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 845.687,
+        "qdmtt_rev_b": 953.352,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 953.352,
+        "qrtc_outlay_b": 55.287,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1743.751,
+        "net_gain_vs_pre_globe_b": 132.317,
+        "retention_vs_static_pct": 133.51,
+        "erosion_vs_static_pct": -33.51
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 858.411,
+          "local_cit_b": 453.076,
+          "topup_rev_b": 408.279,
+          "qrtc_outlay_b": 2.944,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5369.31,
+          "delta_payroll_b": -9.675,
+          "delta_assets_b": -7.47
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 254.582,
+          "local_cit_b": 24.955,
+          "topup_rev_b": 269.789,
+          "qrtc_outlay_b": 40.162,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1665.025,
+          "delta_payroll_b": 10.662,
+          "delta_assets_b": 24.709
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 630.758,
+          "local_cit_b": 367.655,
+          "topup_rev_b": 275.284,
+          "qrtc_outlay_b": 12.182,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4382.303,
+          "delta_payroll_b": -0.987,
+          "delta_assets_b": -17.24
+        }
+      },
+      "mean_cit_eq": 0.034,
+      "mean_qrtc_eq": 0.0114,
+      "qdmtt_count_eq": 55
+    },
+    "low_lam0.25_fy2033": {
+      "regime": "low",
+      "lam": 0.25,
+      "fiscal_year": 2033,
+      "eps_nash_pct": 0.015373,
+      "worst_jur_iso3": "BRA",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 821.873,
+        "qdmtt_rev_b": 1110.458,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 1110.458,
+        "qrtc_outlay_b": 116.253,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1816.078,
+        "net_gain_vs_pre_globe_b": 204.644,
+        "retention_vs_static_pct": 168.37,
+        "erosion_vs_static_pct": -68.37
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 892.511,
+          "local_cit_b": 434.191,
+          "topup_rev_b": 484.545,
+          "qrtc_outlay_b": 26.225,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5316.268,
+          "delta_payroll_b": -4.483,
+          "delta_assets_b": -1.406
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 266.505,
+          "local_cit_b": 19.876,
+          "topup_rev_b": 304.461,
+          "qrtc_outlay_b": 57.833,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1738.416,
+          "delta_payroll_b": 5.631,
+          "delta_assets_b": 16.8
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 657.061,
+          "local_cit_b": 367.805,
+          "topup_rev_b": 321.452,
+          "qrtc_outlay_b": 32.196,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4365.529,
+          "delta_payroll_b": -1.148,
+          "delta_assets_b": -15.394
+        }
+      },
+      "mean_cit_eq": 0.0277,
+      "mean_qrtc_eq": 0.023,
+      "qdmtt_count_eq": 55
+    },
+    "low_lam0.5_fy2024": {
+      "regime": "low",
+      "lam": 0.5,
+      "fiscal_year": 2024,
+      "eps_nash_pct": 0.039935,
+      "worst_jur_iso3": "IRL",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 747.514,
+        "qdmtt_rev_b": 1011.069,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 1011.069,
+        "qrtc_outlay_b": 53.311,
+        "subsidy_outlay_b": 3.223,
+        "net_tax_rev_b": 1702.049,
+        "net_gain_vs_pre_globe_b": 90.615,
+        "retention_vs_static_pct": 91.43,
+        "erosion_vs_static_pct": 8.57
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 837.445,
+          "local_cit_b": 376.062,
+          "topup_rev_b": 467.097,
+          "qrtc_outlay_b": 4.708,
+          "subsidy_outlay_b": 1.006,
+          "profit_total_b": 5483.478,
+          "delta_payroll_b": -7.062,
+          "delta_assets_b": 9.827
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 246.587,
+          "local_cit_b": 19.113,
+          "topup_rev_b": 260.697,
+          "qrtc_outlay_b": 31.005,
+          "subsidy_outlay_b": 2.217,
+          "profit_total_b": 1587.029,
+          "delta_payroll_b": 13.691,
+          "delta_assets_b": 25.174
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 618.017,
+          "local_cit_b": 352.34,
+          "topup_rev_b": 283.276,
+          "qrtc_outlay_b": 17.599,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4346.132,
+          "delta_payroll_b": -6.629,
+          "delta_assets_b": -35.002
+        }
+      },
+      "mean_cit_eq": 0.021,
+      "mean_qrtc_eq": 0.0132,
+      "qdmtt_count_eq": 55
+    },
+    "low_lam0.5_fy2033": {
+      "regime": "low",
+      "lam": 0.5,
+      "fiscal_year": 2033,
+      "eps_nash_pct": 0.016791,
+      "worst_jur_iso3": "BRA",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 736.352,
+        "qdmtt_rev_b": 1171.712,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 1171.712,
+        "qrtc_outlay_b": 130.219,
+        "subsidy_outlay_b": 5.589,
+        "net_tax_rev_b": 1772.256,
+        "net_gain_vs_pre_globe_b": 160.823,
+        "retention_vs_static_pct": 132.32,
+        "erosion_vs_static_pct": -32.32
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 872.713,
+          "local_cit_b": 373.898,
+          "topup_rev_b": 533.944,
+          "qrtc_outlay_b": 34.001,
+          "subsidy_outlay_b": 1.128,
+          "profit_total_b": 5370.677,
+          "delta_payroll_b": -7.972,
+          "delta_assets_b": 2.952
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 256.484,
+          "local_cit_b": 19.389,
+          "topup_rev_b": 299.471,
+          "qrtc_outlay_b": 57.991,
+          "subsidy_outlay_b": 4.385,
+          "profit_total_b": 1702.288,
+          "delta_payroll_b": 12.948,
+          "delta_assets_b": 18.657
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 643.059,
+          "local_cit_b": 343.066,
+          "topup_rev_b": 338.296,
+          "qrtc_outlay_b": 38.227,
+          "subsidy_outlay_b": 0.076,
+          "profit_total_b": 4347.248,
+          "delta_payroll_b": -4.976,
+          "delta_assets_b": -21.608
+        }
+      },
+      "mean_cit_eq": 0.0137,
+      "mean_qrtc_eq": 0.0255,
+      "qdmtt_count_eq": 55
+    },
+    "central_lam0.0_fy2024": {
+      "regime": "central",
+      "lam": 0.0,
+      "fiscal_year": 2024,
+      "eps_nash_pct": 0.055678,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1358.628,
+        "qdmtt_rev_b": 582.718,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 582.718,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1941.346,
+        "net_gain_vs_pre_globe_b": 329.912,
+        "retention_vs_static_pct": 332.89,
+        "erosion_vs_static_pct": -232.89
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 962.399,
+          "local_cit_b": 739.641,
+          "topup_rev_b": 222.758,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5412.595,
+          "delta_payroll_b": -3.023,
+          "delta_assets_b": -6.709
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 279.939,
+          "local_cit_b": 83.955,
+          "topup_rev_b": 195.984,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1545.026,
+          "delta_payroll_b": 3.117,
+          "delta_assets_b": 7.475
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 699.008,
+          "local_cit_b": 535.032,
+          "topup_rev_b": 163.976,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4445.725,
+          "delta_payroll_b": -0.094,
+          "delta_assets_b": -0.767
+        }
+      },
+      "mean_cit_eq": 0.1499,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "central_lam0.0_fy2033": {
+      "regime": "central",
+      "lam": 0.0,
+      "fiscal_year": 2033,
+      "eps_nash_pct": 0.03161,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1359.521,
+        "qdmtt_rev_b": 668.526,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 668.526,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 2028.048,
+        "net_gain_vs_pre_globe_b": 416.614,
+        "retention_vs_static_pct": 342.77,
+        "erosion_vs_static_pct": -242.77
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 1002.972,
+          "local_cit_b": 740.845,
+          "topup_rev_b": 262.127,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5418.214,
+          "delta_payroll_b": -1.594,
+          "delta_assets_b": -4.521
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 293.816,
+          "local_cit_b": 81.571,
+          "topup_rev_b": 212.245,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1550.368,
+          "delta_payroll_b": 1.616,
+          "delta_assets_b": 4.871
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 731.26,
+          "local_cit_b": 537.106,
+          "topup_rev_b": 194.154,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4441.881,
+          "delta_payroll_b": -0.022,
+          "delta_assets_b": -0.349
+        }
+      },
+      "mean_cit_eq": 0.1492,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "central_lam0.25_fy2024": {
+      "regime": "central",
+      "lam": 0.25,
+      "fiscal_year": 2024,
+      "eps_nash_pct": 0.045412,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1357.311,
+        "qdmtt_rev_b": 583.897,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 583.897,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1941.208,
+        "net_gain_vs_pre_globe_b": 329.774,
+        "retention_vs_static_pct": 332.75,
+        "erosion_vs_static_pct": -232.75
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 962.274,
+          "local_cit_b": 740.199,
+          "topup_rev_b": 222.075,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5408.041,
+          "delta_payroll_b": -3.11,
+          "delta_assets_b": -6.894
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 279.921,
+          "local_cit_b": 82.077,
+          "topup_rev_b": 197.845,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1548.591,
+          "delta_payroll_b": 3.2,
+          "delta_assets_b": 7.685
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 699.013,
+          "local_cit_b": 535.036,
+          "topup_rev_b": 163.977,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4445.751,
+          "delta_payroll_b": -0.09,
+          "delta_assets_b": -0.791
+        }
+      },
+      "mean_cit_eq": 0.1498,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "central_lam0.25_fy2033": {
+      "regime": "central",
+      "lam": 0.25,
+      "fiscal_year": 2033,
+      "eps_nash_pct": 0.026381,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1358.943,
+        "qdmtt_rev_b": 669.054,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 669.054,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 2027.997,
+        "net_gain_vs_pre_globe_b": 416.563,
+        "retention_vs_static_pct": 342.73,
+        "erosion_vs_static_pct": -242.73
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 1002.951,
+          "local_cit_b": 740.83,
+          "topup_rev_b": 262.12,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5418.079,
+          "delta_payroll_b": -1.599,
+          "delta_assets_b": -4.543
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 293.808,
+          "local_cit_b": 81.569,
+          "topup_rev_b": 212.239,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1550.32,
+          "delta_payroll_b": 1.615,
+          "delta_assets_b": 4.866
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 731.238,
+          "local_cit_b": 536.544,
+          "topup_rev_b": 194.695,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4442.449,
+          "delta_payroll_b": -0.017,
+          "delta_assets_b": -0.323
+        }
+      },
+      "mean_cit_eq": 0.1491,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "central_lam0.5_fy2024": {
+      "regime": "central",
+      "lam": 0.5,
+      "fiscal_year": 2024,
+      "eps_nash_pct": 0.035167,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1356.681,
+        "qdmtt_rev_b": 584.403,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 584.403,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1941.084,
+        "net_gain_vs_pre_globe_b": 329.65,
+        "retention_vs_static_pct": 332.62,
+        "erosion_vs_static_pct": -232.62
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 962.205,
+          "local_cit_b": 739.597,
+          "topup_rev_b": 222.608,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5409.324,
+          "delta_payroll_b": -3.096,
+          "delta_assets_b": -6.852
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 279.903,
+          "local_cit_b": 82.072,
+          "topup_rev_b": 197.83,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1548.466,
+          "delta_payroll_b": 3.196,
+          "delta_assets_b": 7.676
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 698.976,
+          "local_cit_b": 535.012,
+          "topup_rev_b": 163.964,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4445.516,
+          "delta_payroll_b": -0.1,
+          "delta_assets_b": -0.824
+        }
+      },
+      "mean_cit_eq": 0.1496,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "central_lam0.5_fy2033": {
+      "regime": "central",
+      "lam": 0.5,
+      "fiscal_year": 2033,
+      "eps_nash_pct": 0.021157,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1357.903,
+        "qdmtt_rev_b": 669.873,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 669.873,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 2027.776,
+        "net_gain_vs_pre_globe_b": 416.342,
+        "retention_vs_static_pct": 342.55,
+        "erosion_vs_static_pct": -242.55
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 1002.84,
+          "local_cit_b": 739.848,
+          "topup_rev_b": 262.992,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5420.721,
+          "delta_payroll_b": -1.59,
+          "delta_assets_b": -4.499
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 293.774,
+          "local_cit_b": 81.561,
+          "topup_rev_b": 212.213,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1550.09,
+          "delta_payroll_b": 1.613,
+          "delta_assets_b": 4.857
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 731.162,
+          "local_cit_b": 536.494,
+          "topup_rev_b": 194.668,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4441.966,
+          "delta_payroll_b": -0.023,
+          "delta_assets_b": -0.358
+        }
+      },
+      "mean_cit_eq": 0.149,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "high_lam0.0_fy2024": {
+      "regime": "high",
+      "lam": 0.0,
+      "fiscal_year": 2024,
+      "eps_nash_pct": 0.068091,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1403.33,
+        "qdmtt_rev_b": 555.551,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 555.551,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1958.882,
+        "net_gain_vs_pre_globe_b": 347.448,
+        "retention_vs_static_pct": 350.58,
+        "erosion_vs_static_pct": -250.58
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 975.002,
+          "local_cit_b": 759.725,
+          "topup_rev_b": 215.277,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5435.138,
+          "delta_payroll_b": -0.947,
+          "delta_assets_b": -2.012
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 278.888,
+          "local_cit_b": 95.473,
+          "topup_rev_b": 183.415,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1476.548,
+          "delta_payroll_b": 1.0,
+          "delta_assets_b": 2.203
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 704.991,
+          "local_cit_b": 548.132,
+          "topup_rev_b": 156.859,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4442.084,
+          "delta_payroll_b": -0.053,
+          "delta_assets_b": -0.191
+        }
+      },
+      "mean_cit_eq": 0.1568,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "high_lam0.0_fy2033": {
+      "regime": "high",
+      "lam": 0.0,
+      "fiscal_year": 2033,
+      "eps_nash_pct": 0.039395,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1402.923,
+        "qdmtt_rev_b": 641.088,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 641.088,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 2044.011,
+        "net_gain_vs_pre_globe_b": 432.577,
+        "retention_vs_static_pct": 355.9,
+        "erosion_vs_static_pct": -255.9
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 1015.214,
+          "local_cit_b": 760.554,
+          "topup_rev_b": 254.66,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5438.505,
+          "delta_payroll_b": -0.502,
+          "delta_assets_b": -1.411
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 291.927,
+          "local_cit_b": 94.426,
+          "topup_rev_b": 197.501,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1478.7,
+          "delta_payroll_b": 0.502,
+          "delta_assets_b": 1.391
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 736.87,
+          "local_cit_b": 547.943,
+          "topup_rev_b": 188.927,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4444.807,
+          "delta_payroll_b": 0.0,
+          "delta_assets_b": 0.02
+        }
+      },
+      "mean_cit_eq": 0.1564,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "high_lam0.25_fy2024": {
+      "regime": "high",
+      "lam": 0.25,
+      "fiscal_year": 2024,
+      "eps_nash_pct": 0.064832,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1403.242,
+        "qdmtt_rev_b": 555.633,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 555.633,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1958.875,
+        "net_gain_vs_pre_globe_b": 347.441,
+        "retention_vs_static_pct": 350.57,
+        "erosion_vs_static_pct": -250.57
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 975.0,
+          "local_cit_b": 759.723,
+          "topup_rev_b": 215.276,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5435.123,
+          "delta_payroll_b": -0.948,
+          "delta_assets_b": -2.014
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 278.887,
+          "local_cit_b": 95.473,
+          "topup_rev_b": 183.414,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1476.543,
+          "delta_payroll_b": 1.0,
+          "delta_assets_b": 2.202
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 704.988,
+          "local_cit_b": 548.045,
+          "topup_rev_b": 156.942,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4442.262,
+          "delta_payroll_b": -0.051,
+          "delta_assets_b": -0.189
+        }
+      },
+      "mean_cit_eq": 0.1567,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "high_lam0.25_fy2033": {
+      "regime": "high",
+      "lam": 0.25,
+      "fiscal_year": 2033,
+      "eps_nash_pct": 0.037722,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1402.923,
+        "qdmtt_rev_b": 641.088,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 641.088,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 2044.011,
+        "net_gain_vs_pre_globe_b": 432.577,
+        "retention_vs_static_pct": 355.9,
+        "erosion_vs_static_pct": -255.9
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 1015.214,
+          "local_cit_b": 760.554,
+          "topup_rev_b": 254.66,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5438.505,
+          "delta_payroll_b": -0.502,
+          "delta_assets_b": -1.411
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 291.927,
+          "local_cit_b": 94.426,
+          "topup_rev_b": 197.501,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1478.7,
+          "delta_payroll_b": 0.502,
+          "delta_assets_b": 1.391
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 736.87,
+          "local_cit_b": 547.943,
+          "topup_rev_b": 188.927,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4444.807,
+          "delta_payroll_b": 0.0,
+          "delta_assets_b": 0.02
+        }
+      },
+      "mean_cit_eq": 0.1564,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "high_lam0.5_fy2024": {
+      "regime": "high",
+      "lam": 0.5,
+      "fiscal_year": 2024,
+      "eps_nash_pct": 0.061574,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1403.242,
+        "qdmtt_rev_b": 555.633,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 555.633,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1958.875,
+        "net_gain_vs_pre_globe_b": 347.441,
+        "retention_vs_static_pct": 350.57,
+        "erosion_vs_static_pct": -250.57
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 975.0,
+          "local_cit_b": 759.723,
+          "topup_rev_b": 215.276,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5435.123,
+          "delta_payroll_b": -0.948,
+          "delta_assets_b": -2.014
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 278.887,
+          "local_cit_b": 95.473,
+          "topup_rev_b": 183.414,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1476.543,
+          "delta_payroll_b": 1.0,
+          "delta_assets_b": 2.202
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 704.988,
+          "local_cit_b": 548.045,
+          "topup_rev_b": 156.942,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4442.262,
+          "delta_payroll_b": -0.051,
+          "delta_assets_b": -0.189
+        }
+      },
+      "mean_cit_eq": 0.1567,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "high_lam0.5_fy2033": {
+      "regime": "high",
+      "lam": 0.5,
+      "fiscal_year": 2033,
+      "eps_nash_pct": 0.03605,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1400.922,
+        "qdmtt_rev_b": 643.01,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 643.01,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 2043.932,
+        "net_gain_vs_pre_globe_b": 432.498,
+        "retention_vs_static_pct": 355.84,
+        "erosion_vs_static_pct": -255.84
+      },
+      "groups": {
+        "DEVELOPED_HUB": {
+          "net_tax_rev_b": 1015.183,
+          "local_cit_b": 760.533,
+          "topup_rev_b": 254.65,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 5438.311,
+          "delta_payroll_b": -0.512,
+          "delta_assets_b": -1.435
+        },
+        "CONDUIT_HAVEN": {
+          "net_tax_rev_b": 291.901,
+          "local_cit_b": 92.46,
+          "topup_rev_b": 199.441,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 1481.189,
+          "delta_payroll_b": 0.514,
+          "delta_assets_b": 1.432
+        },
+        "DEVELOPING_MARKET": {
+          "net_tax_rev_b": 736.849,
+          "local_cit_b": 547.93,
+          "topup_rev_b": 188.919,
+          "qrtc_outlay_b": 0.0,
+          "subsidy_outlay_b": 0.0,
+          "profit_total_b": 4444.675,
+          "delta_payroll_b": -0.002,
+          "delta_assets_b": 0.003
+        }
+      },
+      "mean_cit_eq": 0.1562,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    }
+  },
+  "hypotheses": {
+    "H1": {
+      "verdict": "FALSIFIED",
+      "central_erosion_pct": -232.75,
+      "low_erosion_pct": -33.51,
+      "high_erosion_pct": -250.57,
+      "central_qrtc_outlay_b": 0.0,
+      "criterion": "Supported if central erosion >= 10%; falsified if max across low/central/high < 5%."
+    },
+    "H2": {
+      "verdict": "FALSIFIED",
+      "haven_profit_share_pre_pct": 12.85,
+      "haven_profit_share_eq_pct": 13.58,
+      "haven_share_delta_pp": 0.73,
+      "haven_rel_drop_pct": -5.71,
+      "developed_hub_rev_gain_pct": 11.97,
+      "developing_market_rev_gain_pct": 11.71,
+      "criterion": "Supported if haven share drops >= 2% rel AND DEVELOPED_HUB rel gain > DEVELOPING_MARKET; falsified otherwise."
+    },
+    "H3": {
+      "verdict": "DEFERRED_TO_G4",
+      "criterion": "Evaluated in Gate G4 treaty simplification Pareto frontier."
+    }
+  },
+  "central_policy_summary": {
+    "mean_cit_eq": 0.1498,
+    "mean_qrtc_eq": 0.0,
+    "mean_subsidy_eq": 0.0,
+    "qdmtt_count_eq": 55
+  },
+  "sobol_summary": {
+    "n_points": 128,
+    "retention_median_pct": 341.63,
+    "retention_iqr_pct": [
+      334.34,
+      346.05
+    ],
+    "qrtc_median_b": 0.0
+  }
+}

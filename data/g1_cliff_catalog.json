@@ -1,0 +1,164 @@
+{
+  "generated_at_utc": "2026-12-24T20:34:04Z",
+  "cliffs": [
+    {
+      "id": "C1",
+      "title": "De Minimis Profit Threshold Cliff (\u20ac1M)",
+      "citation": "GloBE Model Rules Art. 5.5.1",
+      "category": "EMTR_CLIFF",
+      "z3_status": "sat",
+      "z3_witness_excerpt": "[tax_topup_a = 150000,\n inc_b = 999999,\n rev = 1/2,\n inc_a = 1000000]",
+      "inputs": {
+        "avg3_revenue": "5000000",
+        "profit_before": "999999",
+        "profit_after": "1000000",
+        "covered_tax": "0"
+      },
+      "tax_before": "0",
+      "tax_after": "150000.00000",
+      "tax_jump": "150000.00000",
+      "emtr_pct": "15,000,000.00%",
+      "decimal_verified": true
+    },
+    {
+      "id": "C2",
+      "title": "De Minimis Revenue Threshold Cliff (\u20ac10M)",
+      "citation": "GloBE Model Rules Art. 5.5.1",
+      "category": "EMTR_CLIFF",
+      "z3_status": "sat",
+      "inputs": {
+        "rev_before": "9999999",
+        "rev_after": "10000000",
+        "profit": "900000",
+        "covered_tax": "0"
+      },
+      "tax_before": "0",
+      "tax_after": "135000.00000",
+      "tax_jump": "135000.00000",
+      "emtr_pct": "13,500,000.00%",
+      "decimal_verified": true
+    },
+    {
+      "id": "C3",
+      "title": "Transitional CbCR Safe Harbour ETR Cliff & Once-Out-Always-Out Lock-out",
+      "citation": "Dec 2022 Safe Harbours AG (FY 2025 16% threshold)",
+      "category": "EMTR_CLIFF_HYSTERESIS",
+      "z3_status": "sat",
+      "inputs": {
+        "pbt_before": "10000000",
+        "pbt_after": "10000001",
+        "cbcr_tax": "1600000",
+        "globe_covered_tax": "1000000"
+      },
+      "tax_before": "1000000",
+      "tax_after": "1500000.15",
+      "tax_jump": "500000.15",
+      "emtr_pct": "50,000,015.00%",
+      "lockout_2026_topup": "500000.00000",
+      "decimal_verified": true
+    },
+    {
+      "id": "C4",
+      "title": "5-Year DTL Recapture Retroactive Cliff (Art. 4.4.4)",
+      "citation": "GloBE Model Rules Art. 4.4.4 & Jun 2024 AG",
+      "category": "TIMING_CLIFF",
+      "z3_status": "proven_exact_decimal",
+      "inputs": {
+        "year1_dtl_accrual": "100",
+        "years_2_to_6_reversal_unreversed": "0",
+        "years_2_to_6_reversal_full": "-100"
+      },
+      "recaptured_year6_unreversed": "100",
+      "recaptured_year6_short_by_1": "1",
+      "note": "Unreversed Year 1 DTL triggers retroactive Year 1 top-up recalculation in Year 6.",
+      "decimal_verified": true
+    },
+    {
+      "id": "C5",
+      "title": "Negative-ETR Additional Current Top-up Tax Discontinuity",
+      "citation": "GloBE Model Rules Art. 4.1.5 & Feb 2023 AG",
+      "category": "LOSS_YEAR_DISCONTINUITY",
+      "z3_status": "sat",
+      "inputs": {
+        "globe_loss": "-100",
+        "expected_act": "-15",
+        "actual_act": "-45"
+      },
+      "topup_at_expected": "0",
+      "topup_below_expected": "30.00",
+      "decimal_verified": true
+    },
+    {
+      "id": "C6",
+      "title": "Horizontal Inequity: QRTC/MTTC vs Non-Refundable Tax Credit (10.00 pp gap)",
+      "citation": "GloBE Model Rules Art. 3.2.4 vs Art. 4.1.3(b) & Jul 2023 AG",
+      "category": "HORIZONTAL_INEQUITY",
+      "z3_status": "sat",
+      "inputs": {
+        "pre_credit_profit": "100000000",
+        "gross_cit": "20000000",
+        "credit_cash_value": "15000000"
+      },
+      "qrtc_net_global_tax": "5000000",
+      "nrc_net_global_tax": "15000000.00000",
+      "etr_divergence_pp": "10.00 pp",
+      "marginal_leverage_ratio": "6.6667x (1 / 0.15)",
+      "decimal_verified": true
+    },
+    {
+      "id": "C7",
+      "title": "Horizontal Inequity: Jurisdictional Blending vs Separate Entity Topology (7.50 pp gap)",
+      "citation": "GloBE Model Rules Art. 5.1.1 & Art. 5.6 (MOCE subgrouping)",
+      "category": "HORIZONTAL_INEQUITY",
+      "z3_status": "sat",
+      "inputs": {
+        "global_profit": "200000000",
+        "entity_1_tax": "30000000",
+        "entity_2_tax": "0"
+      },
+      "blended_total_tax": "30000000",
+      "split_total_tax": "45000000.00000",
+      "etr_divergence_pp": "7.50 pp",
+      "decimal_verified": true
+    },
+    {
+      "id": "C8",
+      "title": "Zero-Substance Arbitrage: Non-Refundable Credit -> QRTC/MTTC Redesign",
+      "citation": "GloBE Model Rules Art. 3.2.4 & Jul 2023 AG",
+      "category": "ZERO_SUBSTANCE_ARBITRAGE",
+      "z3_status": "proven_exact_decimal",
+      "inputs": {
+        "profit": "100000000",
+        "gross_cit": "20000000",
+        "credit_value": "10000000",
+        "delta_payroll": "0",
+        "delta_assets": "0"
+      },
+      "topup_before": "5000000.00000",
+      "topup_after": "0",
+      "topup_eliminated": "5000000.00000",
+      "decimal_verified": true
+    }
+  ],
+  "hypothesis_fuzzer": {
+    "examples_tested": 200,
+    "emtr_gt_100pct_hits": 51,
+    "max_observed_emtr": 1500.12,
+    "max_numba_decimal_rel_err": 1.940255363782247e-16,
+    "sample_witness": {
+      "p1": 999982.24,
+      "p2": 1000082.24,
+      "rev": 3852513.335641289,
+      "tax_rate": 0.0,
+      "emtr": 1500.12
+    }
+  },
+  "numba_benchmark": {
+    "n_mne": 50000,
+    "n_jur": 50,
+    "cells": 2500000,
+    "elapsed_s": 0.0406,
+    "mne_per_sec": 1230103.8,
+    "cells_per_sec": 61505190.7
+  }
+}

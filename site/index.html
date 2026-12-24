@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!-- Independent computational economics and mechanism-design research. Synthetic MNE populations calibrated strictly to public OECD aggregate statistics. Not tax or legal advice. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PillarTwoPlay — Tier 0 GloBE Observatory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-group">
+        <span class="brand-kicker">Tier 0 · Mechanism Design &amp; Formal Audit · Public Edition</span>
+        <h1 class="brand-title">PillarTwoPlay Observatory</h1>
+      </div>
+      <nav class="masthead-links" aria-label="Primary links">
+        <a class="nav-pill" href="https://sanh2o.github.io/">← Portfolio</a>
+        <a class="nav-pill" href="https://github.com/sanh2o/pillar-two-play">Source Code</a>
+        <a class="nav-pill" href="paper/pillar_two_play.pdf">Monograph PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="disclaimer-bar">
+    Independent computational economics and mechanism-design research. Synthetic MNE populations calibrated strictly to public OECD aggregate statistics. Not tax or legal advice.
+  </div>
+
+  <nav class="tab-strip" aria-label="Observatory chapters">
+    <div class="tab-strip-inner" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-headline">1. Headline &amp; Equilibrium</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-cliffs">2. Cliff &amp; Loophole Lab</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-arms">3. QRTC Arms Race</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-pareto">4. Treaty Pareto Frontier</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-methods">5. Methods &amp; Falsification</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: HEADLINE & EQUILIBRIUM MAP -->
+    <section id="tab-headline" class="tab-panel active" role="tabpanel">
+      <div class="chapter-header">
+        <div class="chapter-kicker">Chapter I · Global Equilibrium Overview</div>
+        <h2>Static Forecasts vs. 55-Country Stackelberg-Nash Equilibrium</h2>
+        <p>Evaluating enacted OECD Pillar Two (GloBE 15% Global Minimum Tax) on <strong>N = 250,000</strong> synthetic MNE groups (1,514,637 affiliate cells) calibrated to 2023 OECD CbCR Table I across 55 concrete jurisdictions. Every reported equilibrium satisfies <code>ε-Nash &lt; 0.1%</code> across all 55 sovereigns.</p>
+      </div>
+
+      <div id="headline-kpis" class="kpi-grid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Global Revenue Decomposition ($B)</h3>
+          <p class="card-note">Stacked Local CIT, GloBE Top-Up (QDMTT/IIR/UTPR), and negative outlays (QRTC &amp; cash subsidies) across baseline, static, corporate-only, and Nash equilibria.</p>
+          <div id="chart-eq-compare" class="chart-wrap"></div>
+        </div>
+        <div class="card">
+          <h3>Country-Group Distributional Shift (Central κ, λ = 0.25)</h3>
+          <p class="card-note">Pre-GloBE 2023 baseline vs. 55-country Nash net tax revenue, profit share, and real substance relocation.</p>
+          <div class="table-scroll">
+            <table id="tbl-groups">
+              <thead>
+                <tr>
+                  <th>Group</th>
+                  <th class="num">Pre-GloBE ($B)</th>
+                  <th class="num">Nash Net ($B)</th>
+                  <th class="num">Δ Rev</th>
+                  <th class="num">Profit Share</th>
+                  <th class="num">Δ Pay ($B)</th>
+                  <th class="num">Δ Assets ($B)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-teal" id="headline-callout"></div>
+    </section>
+
+    <!-- TAB 2: CLIFF & LOOPHOLE LAB -->
+    <section id="tab-cliffs" class="tab-panel" role="tabpanel">
+      <div class="chapter-header">
+        <div class="chapter-kicker">Chapter II · Interactive Statutory Calculator &amp; Formal Audit</div>
+        <h2>Cliff &amp; Loophole Lab: QRTC Asymmetry &amp; De Minimis Discontinuities</h2>
+        <p>Live browser-local calculation of OECD Model Rules Articles 3.2.4, 4.1.3, 5.1–5.5, and the 2024–2033 SBIE schedule. Adjust the sliders to inspect exact effective marginal tax rate (EMTR) retention between a Qualified Refundable Tax Credit (QRTC) and an identical Non-Refundable Tax Credit.</p>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-item">
+          <label for="sl-profit">GloBE Profit before Credit <span id="val-profit">$2.0M</span></label>
+          <input id="sl-profit" type="range" min="200000" max="5000000" step="50000" value="2000000">
+        </div>
+        <div class="control-item">
+          <label for="sl-pay">Local Payroll <span id="val-pay">$5.0M</span></label>
+          <input id="sl-pay" type="range" min="0" max="20000000" step="500000" value="5000000">
+        </div>
+        <div class="control-item">
+          <label for="sl-ast">Tangible Assets <span id="val-ast">$5.0M</span></label>
+          <input id="sl-ast" type="range" min="0" max="20000000" step="500000" value="5000000">
+        </div>
+        <div class="control-item">
+          <label for="sl-tax">Pre-Credit Local Tax Rate <span id="val-tax">15.0%</span></label>
+          <input id="sl-tax" type="range" min="0" max="30" step="0.5" value="15">
+        </div>
+        <div class="control-item">
+          <label for="sl-credit">Tax Credit Amount <span id="val-credit">$250k</span></label>
+          <input id="sl-credit" type="range" min="0" max="500000" step="10000" value="250000">
+        </div>
+        <div class="control-item">
+          <label for="sel-year">SBIE Schedule Year</label>
+          <select id="sel-year">
+            <option value="2024" selected>2024 (9.8% payroll / 7.8% assets)</option>
+            <option value="2026">2026 (9.4% payroll / 7.4% assets)</option>
+            <option value="2029">2029 (8.2% payroll / 6.2% assets)</option>
+            <option value="2033">2033+ (5.0% payroll / 5.0% assets)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="lab-kpis" class="kpi-grid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>De Minimis Cliff Profile (Art. 5.5, €1M Profit Boundary)</h3>
+          <p class="card-note">Top-up tax jumps discontinuously when affiliate revenue ≥ €10M or profit crosses €1M, creating &gt;100% EMTR notches unless replaced by a Lipschitz smooth taper.</p>
+          <div id="chart-cliff" class="chart-wrap"></div>
+        </div>
+        <div class="card">
+          <h3>Z3 / Hypothesis Verified Cliff Catalog (C1–C8)</h3>
+          <p class="card-note">Counterexamples discovered deterministically in Gate G1 and locked as reproducing pytest cases.</p>
+          <div class="table-scroll">
+            <table id="tbl-cliffs">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Mechanism</th>
+                  <th>Citation</th>
+                  <th class="num">Metric</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QRTC ARMS RACE SIMULATOR -->
+    <section id="tab-arms" class="tab-panel" role="tabpanel">
+      <div class="chapter-header">
+        <div class="chapter-kicker">Chapter III · Sovereign Strategic Reaction Explorer</div>
+        <h2>When Does the QRTC Arms Race Activate?</h2>
+        <p>Under central and high corporate adjustment frictions (<code>central κ</code>, <code>high κ</code>), QDMTT adoption plus statutory CIT clustering around 15% suppresses QRTC dissipation completely. Only in the high-mobility <code>low κ</code> regime do governments deploy substantial refundable credits (<code>$42B–$130B</code>).</p>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-item">
+          <label for="sel-regime">Corporate Friction Regime (κ)</label>
+          <select id="sel-regime">
+            <option value="low">low κ (high mobility)</option>
+            <option value="central" selected>central κ (baseline)</option>
+            <option value="high">high κ (sticky real capital)</option>
+          </select>
+        </div>
+        <div class="control-item">
+          <label for="sel-fy">SBIE Horizon</label>
+          <select id="sel-fy">
+            <option value="2024" selected>2024 (transitional 9.8% / 7.8%)</option>
+            <option value="2033">2033 (steady-state 5.0% / 5.0%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Equilibrium Revenue &amp; Outlays by Welfare Weight λ</h3>
+          <p class="card-note">Comparing <code>λ ∈ {0.0, 0.25, 0.50}</code> for the selected friction regime and SBIE schedule.</p>
+          <div id="chart-arms" class="chart-wrap"></div>
+        </div>
+        <div class="card">
+          <h3>55-Jurisdiction Nash Policy Map (Central κ, λ = 0.25)</h3>
+          <p class="card-note">Statutory CIT baseline vs. Nash equilibrium CIT, colored by country group (hover for exact values).</p>
+          <div id="chart-countries" class="chart-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TREATY SIMPLIFICATION PARETO FRONTIER -->
+    <section id="tab-pareto" class="tab-panel" role="tabpanel">
+      <div class="chapter-header">
+        <div class="chapter-kicker">Chapter IV · Automated Mechanism Design</div>
+        <h2>Treaty Simplification Pareto Frontier (H3 Test)</h2>
+        <p>Evaluating enacted GloBE against simpler minimum-tax treaty architectures (symmetric credit treatment, zero-SBIE lower floor, cliff-free smooth taper, pure formulary allocation, and a 48-point Pareto search) under the identical <code>N = 250,000</code> Stackelberg-Nash self-play loop.</p>
+      </div>
+
+      <div id="pareto-kpis" class="kpi-grid"></div>
+
+      <div class="card">
+        <h3>Clause Complexity vs. Equilibrium Nash Revenue Retained</h3>
+        <p class="card-note">Teal filled circles denote <strong>0 statutory &gt;100% EMTR cliffs</strong>; terracotta circles retain hard cliffs. Dashed line marks the preregistered 95% revenue / 6-clause H3 threshold box.</p>
+        <div id="chart-pareto" class="chart-wrap"></div>
+      </div>
+
+      <div class="card">
+        <h3>Six Candidate Treaty Families (Central κ &amp; Low-κ Stress Test)</h3>
+        <div class="table-scroll">
+          <table id="tbl-pareto">
+            <thead>
+              <tr>
+                <th>Mechanism</th>
+                <th class="num">Clauses</th>
+                <th class="num">Floor r*</th>
+                <th class="num">Cliffs</th>
+                <th class="num">Central ($B)</th>
+                <th class="num">Retained</th>
+                <th class="num">EM Share</th>
+                <th class="num">Low-κ QRTC ($B)</th>
+                <th class="num">ε-Nash</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: METHODS, CALIBRATION & FALSIFICATION -->
+    <section id="tab-methods" class="tab-panel" role="tabpanel">
+      <div class="chapter-header">
+        <div class="chapter-kicker">Chapter V · Reproducibility, Preregistration &amp; Negative Results</div>
+        <h2>Methods, 3-Solver Cross-Check &amp; Preregistration Diff</h2>
+        <p>Frozen <code>PREREG_V1.md</code> (local git tag <code>prereg-v1</code>) locked H1–H3 and falsification criteria prior to any Gate G3 or G4 self-play run. Both honest falsifications and dimensional calibration refinements are disclosed verbatim.</p>
+      </div>
+
+      <div class="card">
+        <h3>Preregistered Hypothesis Verdicts (<code>PREREG_V1.md</code>)</h3>
+        <div class="table-scroll">
+          <table id="tbl-hyp">
+            <thead>
+              <tr>
+                <th>Hypothesis</th>
+                <th>Verdict</th>
+                <th>Key Empirical Evidence</th>
+                <th>Falsification Criterion</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Three-Solver Cross-Check (Central κ, λ = 0.25, 2024)</h3>
+          <div class="table-scroll">
+            <table id="tbl-solvers">
+              <thead>
+                <tr>
+                  <th>Solver</th>
+                  <th class="num">ε-Nash</th>
+                  <th>Worst Jur</th>
+                  <th class="num">Net Rev ($B)</th>
+                  <th class="num">QRTC ($B)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="card-note" id="methods-precision"></p>
+        </div>
+        <div class="card">
+          <h3>128-Point Sobol Global Sensitivity Distribution</h3>
+          <p class="card-note">p5 / p25 / median / p75 / p95 whisker bands across 6-dimensional friction, welfare weight, wage scale, and SBIE horizon sweeps.</p>
+          <div id="chart-sobol" class="chart-wrap"></div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Key Negative Results &amp; Limitations:</strong> Under central and high adjustment frictions, QDMTT adoption eliminates QRTC arms-race leakage (falsifying H1) and conduit-haven profit share ticks upward slightly under lower statutory CIT rates (falsifying H2). Unmodeled constraints include WTO SCM subsidy challenges, bilateral tax-treaty overrides, domestic legislative lags, general-equilibrium wage/price responses, and firm-level heterogeneity beyond aggregate 2023 OECD CbCR Table I.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>PillarTwoPlay · Tier 0 · Open-Source Public Edition · MIT License</span>
+    <span>Data: Official 2023 OECD CbCR Table I (zero PII, zero external CDN)</span>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip"></div>
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

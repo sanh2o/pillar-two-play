@@ -1,0 +1,9 @@
+name,n_clauses,r_min,sbie_scale,symmetric_credit,formulary_blend,smooth_taper,n_hard_cliffs_gt100pct,zero_cliffs,max_emtr_pct,net_tax_rev_b,nash_rev_retained_pct,em_share_pct,qrtc_outlay_b,eps_nash_pct,worst_jur_iso3,converged
+P39_r160_s0_sym_f0,4,0.16,0.0,True,0.0,True,0,True,24.0,2286.73,117.8,36.16,0.0,0.000577,IRL,True
+P27_r150_s0_sym_f0,4,0.15,0.0,True,0.0,True,0,True,22.5,2173.429,111.96,36.2,0.0,0.0,CHE,True
+P40_r160_s0_sym_f1,5,0.16,0.0,True,1.0,True,0,True,24.0,1953.608,100.64,36.54,0.0,0.027798,RUS,True
+P15_r125_s0_sym_f0,4,0.125,0.0,True,0.0,True,0,True,18.75,1909.419,98.36,36.36,0.0,0.013269,IRL,True
+P44_r160_s5_sym_f1,9,0.16,0.5,True,1.0,True,0,True,24.0,1882.31,96.97,36.68,0.0,0.051931,SWE,True
+P28_r150_s0_sym_f1,5,0.15,0.0,True,1.0,True,0,True,22.5,1862.333,95.94,36.77,0.0,0.025917,DNK,True
+P48_r160_s10_sym_f1,9,0.16,1.0,True,1.0,True,0,True,24.0,1809.547,93.22,36.82,0.0,0.032219,RUS,True
+P32_r150_s5_sym_f1,9,0.15,0.5,True,1.0,True,0,True,22.5,1804.355,92.95,36.89,0.0,0.000802,DNK,True

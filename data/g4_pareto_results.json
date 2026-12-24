@@ -1,0 +1,1084 @@
+{
+  "generated_at_utc": "2026-12-24T21:35:02Z",
+  "prereg_sha256": "96542fd00ee7780b841e8f66ceed0d3fb79e2f447d46fae4481b4a365b5d6da0",
+  "elapsed_s": 409.31,
+  "n_mnes_full": 250000,
+  "n_jurisdictions": 55,
+  "parity_vs_g3_max_rel_err": 0.0,
+  "parity_csr_single_jur_max_rel_err": 4.789384362814591e-16,
+  "pre_globe_rev_b": 1611.434,
+  "m1_central_nash_rev_b": 1941.208,
+  "m1_low_kappa_nash_rev_b": 1743.751,
+  "named_central": {
+    "M1_Enacted_GloBE_2024": {
+      "spec": {
+        "name": "M1_Enacted_GloBE_2024",
+        "label": "Enacted GloBE (2024 SBIE)",
+        "n_clauses": 18,
+        "r_min": 0.15,
+        "sbie_scale": 1.0,
+        "symmetric_credit": false,
+        "formulary_blend": 0.0,
+        "smooth_taper": false,
+        "fiscal_year": 2024
+      },
+      "cliffs": {
+        "n_hard_cliffs_gt100pct": 4,
+        "max_emtr_pct": 150007.5,
+        "de_minimis_cliff": true,
+        "credit_asymmetry_active": true,
+        "zero_cliffs": false
+      },
+      "eps_nash_pct": 0.045412,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1357.311,
+        "qdmtt_rev_b": 583.897,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 583.897,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1941.208,
+        "gain_vs_pre_globe_b": 329.774,
+        "nash_rev_retained_pct": 100.0,
+        "dev_hub_rev_b": 962.274,
+        "haven_rev_b": 279.921,
+        "em_rev_b": 699.013,
+        "em_share_pct": 36.01,
+        "haven_profit_share_pct": 13.58,
+        "groups": {
+          "DEVELOPED_HUB": {
+            "net_tax_rev_b": 962.274,
+            "local_cit_b": 740.199,
+            "topup_rev_b": 222.075,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 5408.041,
+            "delta_payroll_b": -3.11,
+            "delta_assets_b": -6.894
+          },
+          "CONDUIT_HAVEN": {
+            "net_tax_rev_b": 279.921,
+            "local_cit_b": 82.077,
+            "topup_rev_b": 197.845,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 1548.591,
+            "delta_payroll_b": 3.2,
+            "delta_assets_b": 7.685
+          },
+          "DEVELOPING_MARKET": {
+            "net_tax_rev_b": 699.013,
+            "local_cit_b": 535.036,
+            "topup_rev_b": 163.977,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 4445.751,
+            "delta_payroll_b": -0.09,
+            "delta_assets_b": -0.791
+          }
+        }
+      },
+      "mean_cit_eq": 0.1498,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "M1b_Enacted_GloBE_2033": {
+      "spec": {
+        "name": "M1b_Enacted_GloBE_2033",
+        "label": "Enacted GloBE (2033 SBIE)",
+        "n_clauses": 18,
+        "r_min": 0.15,
+        "sbie_scale": 1.0,
+        "symmetric_credit": false,
+        "formulary_blend": 0.0,
+        "smooth_taper": false,
+        "fiscal_year": 2033
+      },
+      "cliffs": {
+        "n_hard_cliffs_gt100pct": 4,
+        "max_emtr_pct": 150007.5,
+        "de_minimis_cliff": true,
+        "credit_asymmetry_active": true,
+        "zero_cliffs": false
+      },
+      "eps_nash_pct": 0.026381,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1358.943,
+        "qdmtt_rev_b": 669.054,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 669.054,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 2027.997,
+        "gain_vs_pre_globe_b": 416.563,
+        "nash_rev_retained_pct": 104.47,
+        "dev_hub_rev_b": 1002.951,
+        "haven_rev_b": 293.808,
+        "em_rev_b": 731.238,
+        "em_share_pct": 36.06,
+        "haven_profit_share_pct": 13.59,
+        "groups": {
+          "DEVELOPED_HUB": {
+            "net_tax_rev_b": 1002.951,
+            "local_cit_b": 740.83,
+            "topup_rev_b": 262.12,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 5418.079,
+            "delta_payroll_b": -1.599,
+            "delta_assets_b": -4.543
+          },
+          "CONDUIT_HAVEN": {
+            "net_tax_rev_b": 293.808,
+            "local_cit_b": 81.569,
+            "topup_rev_b": 212.239,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 1550.32,
+            "delta_payroll_b": 1.615,
+            "delta_assets_b": 4.866
+          },
+          "DEVELOPING_MARKET": {
+            "net_tax_rev_b": 731.238,
+            "local_cit_b": 536.544,
+            "topup_rev_b": 194.695,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 4442.449,
+            "delta_payroll_b": -0.017,
+            "delta_assets_b": -0.323
+          }
+        }
+      },
+      "mean_cit_eq": 0.1491,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "M2_Symmetric_Credit_GloBE": {
+      "spec": {
+        "name": "M2_Symmetric_Credit_GloBE",
+        "label": "Symmetric-Credit GloBE",
+        "n_clauses": 14,
+        "r_min": 0.15,
+        "sbie_scale": 1.0,
+        "symmetric_credit": true,
+        "formulary_blend": 0.0,
+        "smooth_taper": false,
+        "fiscal_year": 2024
+      },
+      "cliffs": {
+        "n_hard_cliffs_gt100pct": 3,
+        "max_emtr_pct": 150007.5,
+        "de_minimis_cliff": true,
+        "credit_asymmetry_active": false,
+        "zero_cliffs": false
+      },
+      "eps_nash_pct": 0.045412,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1357.311,
+        "qdmtt_rev_b": 583.897,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 583.897,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1941.208,
+        "gain_vs_pre_globe_b": 329.774,
+        "nash_rev_retained_pct": 100.0,
+        "dev_hub_rev_b": 962.274,
+        "haven_rev_b": 279.921,
+        "em_rev_b": 699.013,
+        "em_share_pct": 36.01,
+        "haven_profit_share_pct": 13.58,
+        "groups": {
+          "DEVELOPED_HUB": {
+            "net_tax_rev_b": 962.274,
+            "local_cit_b": 740.199,
+            "topup_rev_b": 222.075,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 5408.041,
+            "delta_payroll_b": -3.11,
+            "delta_assets_b": -6.894
+          },
+          "CONDUIT_HAVEN": {
+            "net_tax_rev_b": 279.921,
+            "local_cit_b": 82.077,
+            "topup_rev_b": 197.845,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 1548.591,
+            "delta_payroll_b": 3.2,
+            "delta_assets_b": 7.685
+          },
+          "DEVELOPING_MARKET": {
+            "net_tax_rev_b": 699.013,
+            "local_cit_b": 535.036,
+            "topup_rev_b": 163.977,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 4445.751,
+            "delta_payroll_b": -0.09,
+            "delta_assets_b": -0.791
+          }
+        }
+      },
+      "mean_cit_eq": 0.1498,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "M3_Zero_SBIE_Lower_Floor": {
+      "spec": {
+        "name": "M3_Zero_SBIE_Lower_Floor",
+        "label": "Zero-SBIE Lower-Floor",
+        "n_clauses": 4,
+        "r_min": 0.1187,
+        "sbie_scale": 0.0,
+        "symmetric_credit": true,
+        "formulary_blend": 0.0,
+        "smooth_taper": true,
+        "fiscal_year": 2024
+      },
+      "cliffs": {
+        "n_hard_cliffs_gt100pct": 0,
+        "max_emtr_pct": 17.81,
+        "de_minimis_cliff": false,
+        "credit_asymmetry_active": false,
+        "zero_cliffs": true
+      },
+      "eps_nash_pct": 0.000441,
+      "worst_jur_iso3": "CHE",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1350.066,
+        "qdmtt_rev_b": 498.394,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 498.394,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1848.46,
+        "gain_vs_pre_globe_b": 237.026,
+        "nash_rev_retained_pct": 95.22,
+        "dev_hub_rev_b": 917.854,
+        "haven_rev_b": 257.467,
+        "em_rev_b": 673.139,
+        "em_share_pct": 36.42,
+        "haven_profit_share_pct": 13.88,
+        "groups": {
+          "DEVELOPED_HUB": {
+            "net_tax_rev_b": 917.854,
+            "local_cit_b": 740.493,
+            "topup_rev_b": 177.361,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 5400.13,
+            "delta_payroll_b": 0.0,
+            "delta_assets_b": 0.0
+          },
+          "CONDUIT_HAVEN": {
+            "net_tax_rev_b": 257.467,
+            "local_cit_b": 75.489,
+            "topup_rev_b": 181.978,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 1582.528,
+            "delta_payroll_b": 0.0,
+            "delta_assets_b": 0.0
+          },
+          "DEVELOPING_MARKET": {
+            "net_tax_rev_b": 673.139,
+            "local_cit_b": 534.084,
+            "topup_rev_b": 139.055,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 4422.194,
+            "delta_payroll_b": 0.0,
+            "delta_assets_b": 0.0
+          }
+        }
+      },
+      "mean_cit_eq": 0.1469,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "M4_Smooth_Taper_CliffFree_GloBE": {
+      "spec": {
+        "name": "M4_Smooth_Taper_CliffFree_GloBE",
+        "label": "Smooth-Taper Cliff-Free GloBE",
+        "n_clauses": 9,
+        "r_min": 0.15,
+        "sbie_scale": 1.0,
+        "symmetric_credit": true,
+        "formulary_blend": 0.0,
+        "smooth_taper": true,
+        "fiscal_year": 2024
+      },
+      "cliffs": {
+        "n_hard_cliffs_gt100pct": 0,
+        "max_emtr_pct": 22.5,
+        "de_minimis_cliff": false,
+        "credit_asymmetry_active": false,
+        "zero_cliffs": true
+      },
+      "eps_nash_pct": 0.045412,
+      "worst_jur_iso3": "MUS",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1357.311,
+        "qdmtt_rev_b": 583.895,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 583.895,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1941.206,
+        "gain_vs_pre_globe_b": 329.772,
+        "nash_rev_retained_pct": 100.0,
+        "dev_hub_rev_b": 962.273,
+        "haven_rev_b": 279.921,
+        "em_rev_b": 699.012,
+        "em_share_pct": 36.01,
+        "haven_profit_share_pct": 13.58,
+        "groups": {
+          "DEVELOPED_HUB": {
+            "net_tax_rev_b": 962.273,
+            "local_cit_b": 740.199,
+            "topup_rev_b": 222.074,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 5408.041,
+            "delta_payroll_b": -3.11,
+            "delta_assets_b": -6.894
+          },
+          "CONDUIT_HAVEN": {
+            "net_tax_rev_b": 279.921,
+            "local_cit_b": 82.077,
+            "topup_rev_b": 197.844,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 1548.591,
+            "delta_payroll_b": 3.2,
+            "delta_assets_b": 7.685
+          },
+          "DEVELOPING_MARKET": {
+            "net_tax_rev_b": 699.012,
+            "local_cit_b": 535.036,
+            "topup_rev_b": 163.976,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 4445.751,
+            "delta_payroll_b": -0.09,
+            "delta_assets_b": -0.791
+          }
+        }
+      },
+      "mean_cit_eq": 0.1498,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 55
+    },
+    "M5_Pure_Formulary_Minimum_Tax": {
+      "spec": {
+        "name": "M5_Pure_Formulary_Minimum_Tax",
+        "label": "Pure Formulary Minimum Tax",
+        "n_clauses": 5,
+        "r_min": 0.15,
+        "sbie_scale": 0.0,
+        "symmetric_credit": true,
+        "formulary_blend": 1.0,
+        "smooth_taper": true,
+        "fiscal_year": 2024
+      },
+      "cliffs": {
+        "n_hard_cliffs_gt100pct": 0,
+        "max_emtr_pct": 22.5,
+        "de_minimis_cliff": false,
+        "credit_asymmetry_active": false,
+        "zero_cliffs": true
+      },
+      "eps_nash_pct": 0.025917,
+      "worst_jur_iso3": "DNK",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1521.519,
+        "qdmtt_rev_b": 340.814,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 340.814,
+        "qrtc_outlay_b": 0.0,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1862.333,
+        "gain_vs_pre_globe_b": 250.9,
+        "nash_rev_retained_pct": 95.94,
+        "dev_hub_rev_b": 985.504,
+        "haven_rev_b": 192.096,
+        "em_rev_b": 684.733,
+        "em_share_pct": 36.77,
+        "haven_profit_share_pct": 3.83,
+        "groups": {
+          "DEVELOPED_HUB": {
+            "net_tax_rev_b": 985.504,
+            "local_cit_b": 783.391,
+            "topup_rev_b": 202.114,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 5148.472,
+            "delta_payroll_b": 0.0,
+            "delta_assets_b": 0.0
+          },
+          "CONDUIT_HAVEN": {
+            "net_tax_rev_b": 192.096,
+            "local_cit_b": 162.71,
+            "topup_rev_b": 29.386,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 366.703,
+            "delta_payroll_b": 0.0,
+            "delta_assets_b": 0.0
+          },
+          "DEVELOPING_MARKET": {
+            "net_tax_rev_b": 684.733,
+            "local_cit_b": 575.419,
+            "topup_rev_b": 109.314,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 4054.116,
+            "delta_payroll_b": 0.0,
+            "delta_assets_b": 0.0
+          }
+        }
+      },
+      "mean_cit_eq": 0.2269,
+      "mean_qrtc_eq": 0.0,
+      "qdmtt_count_eq": 34
+    }
+  },
+  "named_low_kappa": {
+    "M1_Enacted_GloBE_2024": {
+      "spec": {
+        "name": "M1_Enacted_GloBE_2024",
+        "label": "Enacted GloBE (2024 SBIE)",
+        "n_clauses": 18,
+        "r_min": 0.15,
+        "sbie_scale": 1.0,
+        "symmetric_credit": false,
+        "formulary_blend": 0.0,
+        "smooth_taper": false,
+        "fiscal_year": 2024
+      },
+      "cliffs": {
+        "n_hard_cliffs_gt100pct": 4,
+        "max_emtr_pct": 150007.5,
+        "de_minimis_cliff": true,
+        "credit_asymmetry_active": true,
+        "zero_cliffs": false
+      },
+      "eps_nash_pct": 0.022648,
+      "worst_jur_iso3": "FRA",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 845.687,
+        "qdmtt_rev_b": 953.352,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 953.352,
+        "qrtc_outlay_b": 55.287,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1743.751,
+        "gain_vs_pre_globe_b": 132.317,
+        "nash_rev_retained_pct": 100.0,
+        "dev_hub_rev_b": 858.411,
+        "haven_rev_b": 254.582,
+        "em_rev_b": 630.758,
+        "em_share_pct": 36.17,
+        "haven_profit_share_pct": 14.58,
+        "groups": {
+          "DEVELOPED_HUB": {
+            "net_tax_rev_b": 858.411,
+            "local_cit_b": 453.076,
+            "topup_rev_b": 408.279,
+            "qrtc_outlay_b": 2.944,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 5369.31,
+            "delta_payroll_b": -9.675,
+            "delta_assets_b": -7.47
+          },
+          "CONDUIT_HAVEN": {
+            "net_tax_rev_b": 254.582,
+            "local_cit_b": 24.955,
+            "topup_rev_b": 269.789,
+            "qrtc_outlay_b": 40.162,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 1665.025,
+            "delta_payroll_b": 10.662,
+            "delta_assets_b": 24.709
+          },
+          "DEVELOPING_MARKET": {
+            "net_tax_rev_b": 630.758,
+            "local_cit_b": 367.655,
+            "topup_rev_b": 275.284,
+            "qrtc_outlay_b": 12.182,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 4382.303,
+            "delta_payroll_b": -0.987,
+            "delta_assets_b": -17.24
+          }
+        }
+      },
+      "mean_cit_eq": 0.034,
+      "mean_qrtc_eq": 0.0114,
+      "qdmtt_count_eq": 55
+    },
+    "M1b_Enacted_GloBE_2033": {
+      "spec": {
+        "name": "M1b_Enacted_GloBE_2033",
+        "label": "Enacted GloBE (2033 SBIE)",
+        "n_clauses": 18,
+        "r_min": 0.15,
+        "sbie_scale": 1.0,
+        "symmetric_credit": false,
+        "formulary_blend": 0.0,
+        "smooth_taper": false,
+        "fiscal_year": 2033
+      },
+      "cliffs": {
+        "n_hard_cliffs_gt100pct": 4,
+        "max_emtr_pct": 150007.5,
+        "de_minimis_cliff": true,
+        "credit_asymmetry_active": true,
+        "zero_cliffs": false
+      },
+      "eps_nash_pct": 0.015373,
+      "worst_jur_iso3": "BRA",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 821.873,
+        "qdmtt_rev_b": 1110.458,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 1110.458,
+        "qrtc_outlay_b": 116.253,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1816.078,
+        "gain_vs_pre_globe_b": 204.644,
+        "nash_rev_retained_pct": 104.15,
+        "dev_hub_rev_b": 892.511,
+        "haven_rev_b": 266.505,
+        "em_rev_b": 657.061,
+        "em_share_pct": 36.18,
+        "haven_profit_share_pct": 15.22,
+        "groups": {
+          "DEVELOPED_HUB": {
+            "net_tax_rev_b": 892.511,
+            "local_cit_b": 434.191,
+            "topup_rev_b": 484.545,
+            "qrtc_outlay_b": 26.225,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 5316.268,
+            "delta_payroll_b": -4.483,
+            "delta_assets_b": -1.406
+          },
+          "CONDUIT_HAVEN": {
+            "net_tax_rev_b": 266.505,
+            "local_cit_b": 19.876,
+            "topup_rev_b": 304.461,
+            "qrtc_outlay_b": 57.833,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 1738.416,
+            "delta_payroll_b": 5.631,
+            "delta_assets_b": 16.8
+          },
+          "DEVELOPING_MARKET": {
+            "net_tax_rev_b": 657.061,
+            "local_cit_b": 367.805,
+            "topup_rev_b": 321.452,
+            "qrtc_outlay_b": 32.196,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 4365.529,
+            "delta_payroll_b": -1.148,
+            "delta_assets_b": -15.394
+          }
+        }
+      },
+      "mean_cit_eq": 0.0277,
+      "mean_qrtc_eq": 0.023,
+      "qdmtt_count_eq": 55
+    },
+    "M2_Symmetric_Credit_GloBE": {
+      "spec": {
+        "name": "M2_Symmetric_Credit_GloBE",
+        "label": "Symmetric-Credit GloBE",
+        "n_clauses": 14,
+        "r_min": 0.15,
+        "sbie_scale": 1.0,
+        "symmetric_credit": true,
+        "formulary_blend": 0.0,
+        "smooth_taper": false,
+        "fiscal_year": 2024
+      },
+      "cliffs": {
+        "n_hard_cliffs_gt100pct": 3,
+        "max_emtr_pct": 150007.5,
+        "de_minimis_cliff": true,
+        "credit_asymmetry_active": false,
+        "zero_cliffs": false
+      },
+      "eps_nash_pct": 0.012019,
+      "worst_jur_iso3": "FRA",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 876.447,
+        "qdmtt_rev_b": 922.625,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 922.625,
+        "qrtc_outlay_b": 0.287,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1798.785,
+        "gain_vs_pre_globe_b": 187.351,
+        "nash_rev_retained_pct": 103.16,
+        "dev_hub_rev_b": 884.569,
+        "haven_rev_b": 263.285,
+        "em_rev_b": 650.932,
+        "em_share_pct": 36.19,
+        "haven_profit_share_pct": 13.08,
+        "groups": {
+          "DEVELOPED_HUB": {
+            "net_tax_rev_b": 884.569,
+            "local_cit_b": 463.78,
+            "topup_rev_b": 420.789,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 5516.894,
+            "delta_payroll_b": -8.698,
+            "delta_assets_b": -3.975
+          },
+          "CONDUIT_HAVEN": {
+            "net_tax_rev_b": 263.285,
+            "local_cit_b": 26.001,
+            "topup_rev_b": 237.57,
+            "qrtc_outlay_b": 0.287,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 1494.287,
+            "delta_payroll_b": 10.789,
+            "delta_assets_b": 25.312
+          },
+          "DEVELOPING_MARKET": {
+            "net_tax_rev_b": 650.932,
+            "local_cit_b": 386.666,
+            "topup_rev_b": 264.266,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 4409.031,
+            "delta_payroll_b": -2.091,
+            "delta_assets_b": -21.337
+          }
+        }
+      },
+      "mean_cit_eq": 0.0346,
+      "mean_qrtc_eq": 0.0004,
+      "qdmtt_count_eq": 55
+    },
+    "M3_Zero_SBIE_Lower_Floor": {
+      "spec": {
+        "name": "M3_Zero_SBIE_Lower_Floor",
+        "label": "Zero-SBIE Lower-Floor",
+        "n_clauses": 4,
+        "r_min": 0.1187,
+        "sbie_scale": 0.0,
+        "symmetric_credit": true,
+        "formulary_blend": 0.0,
+        "smooth_taper": true,
+        "fiscal_year": 2024
+      },
+      "cliffs": {
+        "n_hard_cliffs_gt100pct": 0,
+        "max_emtr_pct": 17.81,
+        "de_minimis_cliff": false,
+        "credit_asymmetry_active": false,
+        "zero_cliffs": true
+      },
+      "eps_nash_pct": 0.076725,
+      "worst_jur_iso3": "THA",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 1274.313,
+        "qdmtt_rev_b": 539.191,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 539.191,
+        "qrtc_outlay_b": 0.954,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1812.55,
+        "gain_vs_pre_globe_b": 201.116,
+        "nash_rev_retained_pct": 103.95,
+        "dev_hub_rev_b": 891.818,
+        "haven_rev_b": 265.638,
+        "em_rev_b": 655.095,
+        "em_share_pct": 36.14,
+        "haven_profit_share_pct": 14.48,
+        "groups": {
+          "DEVELOPED_HUB": {
+            "net_tax_rev_b": 891.818,
+            "local_cit_b": 693.931,
+            "topup_rev_b": 198.426,
+            "qrtc_outlay_b": 0.54,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 5373.309,
+            "delta_payroll_b": 0.0,
+            "delta_assets_b": 0.0
+          },
+          "CONDUIT_HAVEN": {
+            "net_tax_rev_b": 265.638,
+            "local_cit_b": 81.536,
+            "topup_rev_b": 184.103,
+            "qrtc_outlay_b": 0.002,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 1652.829,
+            "delta_payroll_b": 0.0,
+            "delta_assets_b": 0.0
+          },
+          "DEVELOPING_MARKET": {
+            "net_tax_rev_b": 655.095,
+            "local_cit_b": 498.846,
+            "topup_rev_b": 156.662,
+            "qrtc_outlay_b": 0.413,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 4390.5,
+            "delta_payroll_b": 0.0,
+            "delta_assets_b": 0.0
+          }
+        }
+      },
+      "mean_cit_eq": 0.1234,
+      "mean_qrtc_eq": 0.0105,
+      "qdmtt_count_eq": 55
+    },
+    "M4_Smooth_Taper_CliffFree_GloBE": {
+      "spec": {
+        "name": "M4_Smooth_Taper_CliffFree_GloBE",
+        "label": "Smooth-Taper Cliff-Free GloBE",
+        "n_clauses": 9,
+        "r_min": 0.15,
+        "sbie_scale": 1.0,
+        "symmetric_credit": true,
+        "formulary_blend": 0.0,
+        "smooth_taper": true,
+        "fiscal_year": 2024
+      },
+      "cliffs": {
+        "n_hard_cliffs_gt100pct": 0,
+        "max_emtr_pct": 22.5,
+        "de_minimis_cliff": false,
+        "credit_asymmetry_active": false,
+        "zero_cliffs": true
+      },
+      "eps_nash_pct": 0.012019,
+      "worst_jur_iso3": "FRA",
+      "converged": true,
+      "metrics": {
+        "local_cit_b": 876.447,
+        "qdmtt_rev_b": 922.622,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 922.622,
+        "qrtc_outlay_b": 0.287,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1798.782,
+        "gain_vs_pre_globe_b": 187.348,
+        "nash_rev_retained_pct": 103.16,
+        "dev_hub_rev_b": 884.568,
+        "haven_rev_b": 263.284,
+        "em_rev_b": 650.931,
+        "em_share_pct": 36.19,
+        "haven_profit_share_pct": 13.08,
+        "groups": {
+          "DEVELOPED_HUB": {
+            "net_tax_rev_b": 884.568,
+            "local_cit_b": 463.78,
+            "topup_rev_b": 420.787,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 5516.894,
+            "delta_payroll_b": -8.698,
+            "delta_assets_b": -3.975
+          },
+          "CONDUIT_HAVEN": {
+            "net_tax_rev_b": 263.284,
+            "local_cit_b": 26.001,
+            "topup_rev_b": 237.57,
+            "qrtc_outlay_b": 0.287,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 1494.287,
+            "delta_payroll_b": 10.789,
+            "delta_assets_b": 25.312
+          },
+          "DEVELOPING_MARKET": {
+            "net_tax_rev_b": 650.931,
+            "local_cit_b": 386.666,
+            "topup_rev_b": 264.265,
+            "qrtc_outlay_b": 0.0,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 4409.031,
+            "delta_payroll_b": -2.091,
+            "delta_assets_b": -21.337
+          }
+        }
+      },
+      "mean_cit_eq": 0.0346,
+      "mean_qrtc_eq": 0.0004,
+      "qdmtt_count_eq": 55
+    },
+    "M5_Pure_Formulary_Minimum_Tax": {
+      "spec": {
+        "name": "M5_Pure_Formulary_Minimum_Tax",
+        "label": "Pure Formulary Minimum Tax",
+        "n_clauses": 5,
+        "r_min": 0.15,
+        "sbie_scale": 0.0,
+        "symmetric_credit": true,
+        "formulary_blend": 1.0,
+        "smooth_taper": true,
+        "fiscal_year": 2024
+      },
+      "cliffs": {
+        "n_hard_cliffs_gt100pct": 0,
+        "max_emtr_pct": 22.5,
+        "de_minimis_cliff": false,
+        "credit_asymmetry_active": false,
+        "zero_cliffs": true
+      },
+      "eps_nash_pct": 0.305591,
+      "worst_jur_iso3": "VGB",
+      "converged": false,
+      "metrics": {
+        "local_cit_b": 1444.837,
+        "qdmtt_rev_b": 491.68,
+        "iir_rev_b": 0.0,
+        "utpr_rev_b": 0.0,
+        "total_topup_b": 491.68,
+        "qrtc_outlay_b": 10.648,
+        "subsidy_outlay_b": 0.0,
+        "net_tax_rev_b": 1925.869,
+        "gain_vs_pre_globe_b": 314.435,
+        "nash_rev_retained_pct": 110.44,
+        "dev_hub_rev_b": 1030.077,
+        "haven_rev_b": 195.589,
+        "em_rev_b": 700.203,
+        "em_share_pct": 36.36,
+        "haven_profit_share_pct": 7.36,
+        "groups": {
+          "DEVELOPED_HUB": {
+            "net_tax_rev_b": 1030.077,
+            "local_cit_b": 743.18,
+            "topup_rev_b": 288.433,
+            "qrtc_outlay_b": 1.535,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 5300.206,
+            "delta_payroll_b": 0.0,
+            "delta_assets_b": 0.0
+          },
+          "CONDUIT_HAVEN": {
+            "net_tax_rev_b": 195.589,
+            "local_cit_b": 156.461,
+            "topup_rev_b": 47.626,
+            "qrtc_outlay_b": 8.497,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 754.965,
+            "delta_payroll_b": 0.0,
+            "delta_assets_b": 0.0
+          },
+          "DEVELOPING_MARKET": {
+            "net_tax_rev_b": 700.203,
+            "local_cit_b": 545.197,
+            "topup_rev_b": 155.621,
+            "qrtc_outlay_b": 0.615,
+            "subsidy_outlay_b": 0.0,
+            "profit_total_b": 4200.008,
+            "delta_payroll_b": 0.0,
+            "delta_assets_b": 0.0
+          }
+        }
+      },
+      "mean_cit_eq": 0.1915,
+      "mean_qrtc_eq": 0.0086,
+      "qdmtt_count_eq": 34
+    }
+  },
+  "m6_sweep_count": 48,
+  "m6_pareto_frontier": [
+    {
+      "name": "P39_r160_s0_sym_f0",
+      "n_clauses": 4,
+      "r_min": 0.16,
+      "sbie_scale": 0.0,
+      "symmetric_credit": true,
+      "formulary_blend": 0.0,
+      "smooth_taper": true,
+      "n_hard_cliffs_gt100pct": 0,
+      "zero_cliffs": true,
+      "max_emtr_pct": 24.0,
+      "net_tax_rev_b": 2286.73,
+      "nash_rev_retained_pct": 117.8,
+      "em_share_pct": 36.16,
+      "qrtc_outlay_b": 0.0,
+      "eps_nash_pct": 0.000577,
+      "worst_jur_iso3": "IRL",
+      "converged": true
+    },
+    {
+      "name": "P27_r150_s0_sym_f0",
+      "n_clauses": 4,
+      "r_min": 0.15,
+      "sbie_scale": 0.0,
+      "symmetric_credit": true,
+      "formulary_blend": 0.0,
+      "smooth_taper": true,
+      "n_hard_cliffs_gt100pct": 0,
+      "zero_cliffs": true,
+      "max_emtr_pct": 22.5,
+      "net_tax_rev_b": 2173.429,
+      "nash_rev_retained_pct": 111.96,
+      "em_share_pct": 36.2,
+      "qrtc_outlay_b": 0.0,
+      "eps_nash_pct": 0.0,
+      "worst_jur_iso3": "CHE",
+      "converged": true
+    },
+    {
+      "name": "P40_r160_s0_sym_f1",
+      "n_clauses": 5,
+      "r_min": 0.16,
+      "sbie_scale": 0.0,
+      "symmetric_credit": true,
+      "formulary_blend": 1.0,
+      "smooth_taper": true,
+      "n_hard_cliffs_gt100pct": 0,
+      "zero_cliffs": true,
+      "max_emtr_pct": 24.0,
+      "net_tax_rev_b": 1953.608,
+      "nash_rev_retained_pct": 100.64,
+      "em_share_pct": 36.54,
+      "qrtc_outlay_b": 0.0,
+      "eps_nash_pct": 0.027798,
+      "worst_jur_iso3": "RUS",
+      "converged": true
+    },
+    {
+      "name": "P15_r125_s0_sym_f0",
+      "n_clauses": 4,
+      "r_min": 0.125,
+      "sbie_scale": 0.0,
+      "symmetric_credit": true,
+      "formulary_blend": 0.0,
+      "smooth_taper": true,
+      "n_hard_cliffs_gt100pct": 0,
+      "zero_cliffs": true,
+      "max_emtr_pct": 18.75,
+      "net_tax_rev_b": 1909.419,
+      "nash_rev_retained_pct": 98.36,
+      "em_share_pct": 36.36,
+      "qrtc_outlay_b": 0.0,
+      "eps_nash_pct": 0.013269,
+      "worst_jur_iso3": "IRL",
+      "converged": true
+    },
+    {
+      "name": "P44_r160_s5_sym_f1",
+      "n_clauses": 9,
+      "r_min": 0.16,
+      "sbie_scale": 0.5,
+      "symmetric_credit": true,
+      "formulary_blend": 1.0,
+      "smooth_taper": true,
+      "n_hard_cliffs_gt100pct": 0,
+      "zero_cliffs": true,
+      "max_emtr_pct": 24.0,
+      "net_tax_rev_b": 1882.31,
+      "nash_rev_retained_pct": 96.97,
+      "em_share_pct": 36.68,
+      "qrtc_outlay_b": 0.0,
+      "eps_nash_pct": 0.051931,
+      "worst_jur_iso3": "SWE",
+      "converged": true
+    },
+    {
+      "name": "P28_r150_s0_sym_f1",
+      "n_clauses": 5,
+      "r_min": 0.15,
+      "sbie_scale": 0.0,
+      "symmetric_credit": true,
+      "formulary_blend": 1.0,
+      "smooth_taper": true,
+      "n_hard_cliffs_gt100pct": 0,
+      "zero_cliffs": true,
+      "max_emtr_pct": 22.5,
+      "net_tax_rev_b": 1862.333,
+      "nash_rev_retained_pct": 95.94,
+      "em_share_pct": 36.77,
+      "qrtc_outlay_b": 0.0,
+      "eps_nash_pct": 0.025917,
+      "worst_jur_iso3": "DNK",
+      "converged": true
+    },
+    {
+      "name": "P48_r160_s10_sym_f1",
+      "n_clauses": 9,
+      "r_min": 0.16,
+      "sbie_scale": 1.0,
+      "symmetric_credit": true,
+      "formulary_blend": 1.0,
+      "smooth_taper": true,
+      "n_hard_cliffs_gt100pct": 0,
+      "zero_cliffs": true,
+      "max_emtr_pct": 24.0,
+      "net_tax_rev_b": 1809.547,
+      "nash_rev_retained_pct": 93.22,
+      "em_share_pct": 36.82,
+      "qrtc_outlay_b": 0.0,
+      "eps_nash_pct": 0.032219,
+      "worst_jur_iso3": "RUS",
+      "converged": true
+    },
+    {
+      "name": "P32_r150_s5_sym_f1",
+      "n_clauses": 9,
+      "r_min": 0.15,
+      "sbie_scale": 0.5,
+      "symmetric_credit": true,
+      "formulary_blend": 1.0,
+      "smooth_taper": true,
+      "n_hard_cliffs_gt100pct": 0,
+      "zero_cliffs": true,
+      "max_emtr_pct": 22.5,
+      "net_tax_rev_b": 1804.355,
+      "nash_rev_retained_pct": 92.95,
+      "em_share_pct": 36.89,
+      "qrtc_outlay_b": 0.0,
+      "eps_nash_pct": 0.000802,
+      "worst_jur_iso3": "DNK",
+      "converged": true
+    }
+  ],
+  "h3_verdict": {
+    "verdict": "SUPPORTED",
+    "qualifying_mechanisms": [
+      "M3_Zero_SBIE_Lower_Floor",
+      "M5_Pure_Formulary_Minimum_Tax",
+      "P39_r160_s0_sym_f0",
+      "P27_r150_s0_sym_f0",
+      "P40_r160_s0_sym_f1",
+      "P15_r125_s0_sym_f0",
+      "P28_r150_s0_sym_f1"
+    ],
+    "criterion": "Supported if >= 1 mechanism with <= 6 clauses achieves >= 95% of Enacted GloBE 2024 Nash revenue AND 0 statutory > 100% EMTR cliffs; falsified otherwise."
+  }
+}
