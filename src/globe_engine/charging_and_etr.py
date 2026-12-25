@@ -66,9 +66,32 @@ def compute_lease_carrying_value(
     end_balance: Decimal,
     *,
     lessor_remaining_lease_payments_avg: Decimal = ZERO,
+    asset_in_owner_jurisdiction: bool = True,
 ) -> Decimal:
-    """Art. 5.3.4: Average carrying value net of operating-lease right-of-use deduction."""
+    """Art. 5.3.4: Average carrying value net of operating-lease right-of-use deduction.
+
+    An asset used outside the owner's jurisdiction is not an Eligible Tangible Asset (Example 5.3.4-2).
+    """
+    if not asset_in_owner_jurisdiction:
+        return ZERO
     return max(ZERO, (begin_balance + end_balance) / Decimal("2") - lessor_remaining_lease_payments_avg)
+
+
+def allocate_flow_through_entity(
+    amount: Decimal,
+    *,
+    pe_share: Decimal,
+    owner_shares: dict[str, Decimal],
+) -> tuple[Decimal, dict[str, Decimal], Decimal]:
+    """Art. 3.5.1 / 3.5.3 and Art. 5.3.6 / 5.3.7: split a Tax Transparent Entity's income, payroll or assets.
+
+    `pe_share` goes to the owner's PE and `owner_shares` to Constituent Entity-owners in the same jurisdiction.
+    Returns (to_pe, by_owner, left_out); the part left out belongs to non-Group owners (Example 5.3.7(a)-1).
+    """
+    left_out_share = ONE - pe_share - sum(owner_shares.values(), ZERO)
+    if left_out_share < ZERO:
+        raise ValueError("Ownership shares exceed 100%")
+    return amount * pe_share, {o: amount * s for o, s in owner_shares.items()}, amount * left_out_share
 
 
 def compute_3yr_average_annualized(
@@ -223,10 +246,14 @@ def allocate_iir_dag(
 ) -> tuple[dict[str, Decimal], Decimal]:
     """Articles 2.1–2.3: Top-down IIR, POPE override, Inclusion Ratio, and Art. 2.3 Offset.
 
-    Returns (final_iir_by_parent_entity, residual_utpr_topup_tax).
+    Returns (final_iir_by_parent_entity, utpr_topup_tax_amount). The UTPR amount is zero when all of the UPE's
+    Ownership Interests are held by Parent Entities that apply the IIR (Art. 2.5.2). What then remains is the share
+    of non-Group owners, which nobody collects (Example 2.2.3-1).
     """
     if ltce_topup_tax <= ZERO:
         return {}, ZERO
+    if not any(e.entity_id == ltce_id and e.third_party_share < ONE for e in entities):
+        raise ValueError(f"{ltce_id} is not an entity with income belonging to the Group")
 
     children, parents = _build_adj(edges)
     by_id = {e.entity_id: e for e in entities}
@@ -291,20 +318,14 @@ def allocate_iir_dag(
     req_sorted = sorted(required_parents, key=dist_to_ltce)
     req_set = set(required_parents)
 
-    # Art. 2.2 tentative Allocable Share = Inclusion Ratio * Top-up Tax
-    tentative: dict[str, Decimal] = {}
-    final_iir: dict[str, Decimal] = {}
-    for eid in req_sorted:
-        inc_ratio = min(ONE, _total_ownership(eid, ltce_id, children))
-        tentative[eid] = ltce_topup_tax * inc_ratio
+    # Art. 2.2.4: income of a Flow-through Entity allocated to non-Group owners (Art. 3.5.3) is outside the ratio
+    group_part = ONE - by_id[ltce_id].third_party_share
 
-        # Art. 2.3 Offset: subtract share of lower-tier required Parent Entities' final IIR
-        # held by `eid` WITHOUT double-counting nested lower-tier chains (only subtract through
-        # edges/paths attributed to each lower required parent).
-        offset = ZERO
-        # Process lower-tier required parents that `eid` owns directly or indirectly
-        # and whose final_iir is already computed; avoid double counting by computing
-        # the ownership share in `eid`'s paths that pass through ANY lower-tier required parent.
+    def inclusion_ratio(eid: str) -> Decimal:
+        return min(ONE, _total_ownership(eid, ltce_id, children) / group_part)
+
+    def share_covered_below(eid: str) -> Decimal:
+        """Share of the Top-up Tax held by `eid` through lower Parent Entities that apply the IIR."""
         memo_covered: dict[str, Decimal] = {}
 
         def covered_share(node: str) -> Decimal:
@@ -317,15 +338,32 @@ def allocate_iir_dag(
                 ch = e.child_id
                 if ch in req_set and ch != eid:
                     # All of ch's IIR covers its own inclusion ratio of ltce_id
-                    s += e.share * min(ONE, _total_ownership(ch, ltce_id, children))
+                    s += e.share * inclusion_ratio(ch)
                 else:
                     s += e.share * covered_share(ch)
             memo_covered[node] = s
             return s
 
-        offset_share = min(inc_ratio, covered_share(eid))
+        return covered_share(eid)
+
+    # Art. 2.2 tentative Allocable Share = Inclusion Ratio * Top-up Tax
+    tentative: dict[str, Decimal] = {}
+    final_iir: dict[str, Decimal] = {}
+    for eid in req_sorted:
+        inc_ratio = inclusion_ratio(eid)
+        tentative[eid] = ltce_topup_tax * inc_ratio
+
+        # Art. 2.3 Offset: subtract share of lower-tier required Parent Entities' final IIR
+        # held by `eid`, counted once per path that passes through a lower-tier required parent.
+        offset_share = min(inc_ratio, share_covered_below(eid))
         offset = ltce_topup_tax * offset_share
         final_iir[eid] = max(ZERO, tentative[eid] - offset)
+
+    # Art. 2.5.2: no UTPR when the UPE's whole interest is held by Parent Entities that apply the IIR
+    for upe in (e.entity_id for e in entities if e.entity_type == EntityType.UPE):
+        held = inclusion_ratio(upe)
+        if upe in req_set or (held > ZERO and held - share_covered_below(upe) <= Decimal("1e-20")):
+            return final_iir, ZERO
 
     total_iir = sum(final_iir.values(), ZERO)
     # Art. 2.5.3: Residual UTPR = Top-up Tax - IIR brought into charge
@@ -482,6 +520,14 @@ def recast_transition_tax_credit_dta(
     return dta_amount
 
 
+def covered_tax_reduction_on_credit_settlement(credit_settled: Decimal, *, arose_before_transition_year: bool) -> Decimal:
+    """Art. 9.1.1 Commentary para. 6.3: how much settling a credit once booked as income reduces Covered Taxes.
+
+    Nothing for a credit that arose before the Transition Year (Example 9.1.1-2); the full amount otherwise.
+    """
+    return ZERO if arose_before_transition_year else credit_settled
+
+
 def apply_grace_period_dta_reversal(
     original_dta: Decimal,
     prior_reversals_used: Decimal,
@@ -505,18 +551,21 @@ def compute_art_913_transition_dta(
     seller_basis: Decimal,
     transfer_price: Decimal,
     seller_tax_paid_on_gain: Decimal,
-    seller_preexisting_dtl: Decimal = ZERO,
+    seller_other_tax_effects: Decimal = ZERO,
+    seller_tax_basis: Decimal | None = None,
     buyer_cit_rate: Decimal = MINIMUM_RATE,
 ) -> tuple[Decimal, Decimal, Decimal]:
     """Art. 9.1.3: Pre-transition intragroup transfer (after 30 Nov 2021).
 
+    `seller_basis` is the seller's carrying value in the accounts; `seller_tax_basis` differs from it when the seller
+    already had a deferred tax liability on the asset (Example 9.1.3-3). `seller_other_tax_effects` is the deferred tax
+    asset the seller used up, or did not create, because the gain was taxable (Commentary para. 10.8).
     Returns (globe_carrying_value, globe_dta_upon_transfer, globe_preexisting_dtl_recast).
     """
-    gain = max(ZERO, transfer_price - seller_basis)
-    dta = min(seller_tax_paid_on_gain, gain * MINIMUM_RATE)
-    dtl_recast = seller_preexisting_dtl
-    if seller_preexisting_dtl > ZERO and buyer_cit_rate > ZERO:
-        dtl_recast = seller_preexisting_dtl * min(ONE, MINIMUM_RATE / buyer_cit_rate)
+    tax_basis = seller_basis if seller_tax_basis is None else seller_tax_basis
+    taxable_gain = max(ZERO, transfer_price - tax_basis)
+    dta = min(seller_tax_paid_on_gain + seller_other_tax_effects, taxable_gain * MINIMUM_RATE)
+    dtl_recast = max(ZERO, seller_basis - tax_basis) * min(MINIMUM_RATE, buyer_cit_rate)
     return seller_basis, dta, dtl_recast
 
 
@@ -535,3 +584,26 @@ def classify_flow_through_entity(
     if any_indirect_owner_treats_transparent:
         return "HYBRID"
     return "OPAQUE"
+
+
+def deemed_consolidation(
+    parent_id: str,
+    subsidiaries: dict[str, tuple[str, ...]],
+    *,
+    investment_entities: frozenset[str] = frozenset(),
+    service_entities: frozenset[str] = frozenset(),
+) -> frozenset[str]:
+    """Art. 10.1, Consolidated Financial Statements (a) and (d): entities a parent consolidates line by line under IFRS.
+
+    It does not matter whether the parent really prepares accounts: paragraph (d) deems it to. An IFRS 10 investment
+    entity consolidates only subsidiaries that provide it with investment services; it holds the others at fair value,
+    and nothing below them is consolidated either (Examples 10.1-1 to 10.1-4).
+    """
+    group = {parent_id}
+    for sub in subsidiaries.get(parent_id, ()):
+        if parent_id in investment_entities and sub not in service_entities:
+            continue
+        group |= deemed_consolidation(
+            sub, subsidiaries, investment_entities=investment_entities, service_entities=service_entities
+        )
+    return frozenset(group)

@@ -23,6 +23,20 @@ from .models import EntityInput
 # Chapter 3 — GloBE Income or Loss helpers
 # ---------------------------------------------------------------------------
 
+def fx_translation_accepted(
+    *,
+    follows_accounting_standard: bool,
+    hyperinflationary: bool = False,
+    uses_yearly_average: bool = False,
+) -> bool:
+    """Art. 3.1.2: is a currency translation method respected? (Examples 3.1.2-1 to 3.1.2-5; no calculation in them.)
+
+    Any method that the Group's accounting standard allows is accepted, except yearly average rates for a unit in a
+    hyperinflationary economy, which has to follow the standard's own rules for such economies.
+    """
+    return follows_accounting_standard and not (hyperinflationary and uses_yearly_average)
+
+
 def compute_excluded_dividend_short_term(
     tranches: list[tuple[int, Decimal]],
     sales: list[tuple[int, Decimal]],
@@ -251,7 +265,7 @@ def compute_art_415_additional_topup(
 
     Returns (additional_current_topup, excess_negative_tax_cf_created).
     """
-    if net_globe_income >= ZERO:
+    if net_globe_income > ZERO:  # the rule covers every year without Net GloBE Income, zero included
         return ZERO, ZERO
     expected = net_globe_income * MINIMUM_RATE  # negative number
     if adj_covered_tax < expected:
@@ -260,6 +274,28 @@ def compute_art_415_additional_topup(
             return ZERO, diff
         return diff, ZERO
     return ZERO, ZERO
+
+
+def allocate_topup_to_entities(
+    entities: list[tuple[str, Decimal, Decimal]],
+    topup_tax: Decimal,
+    *,
+    net_globe_income: Decimal,
+) -> dict[str, Decimal]:
+    """Art. 5.2.4 and 5.4.3: split a jurisdiction's Top-up Tax among its entities.
+
+    `entities`: list of (entity_id, globe_income, adj_covered_tax). With Net GloBE Income the split follows positive
+    GloBE Income. Without it, the tax goes to the entities whose negative tax is below 15% of their own income or loss,
+    in proportion to that shortfall (Example 4.1.5-2). If no entity has a shortfall (tax recalculated for an earlier
+    year, Art. 5.4.2), the split falls back to positive income and then to equal parts.
+    """
+    positive = {eid: gi for eid, gi, _ in entities if gi > ZERO}
+    weights = positive
+    if net_globe_income <= ZERO:
+        weights = {eid: gi * MINIMUM_RATE - ct for eid, gi, ct in entities if ct < ZERO and ct < gi * MINIMUM_RATE}
+        weights = weights or positive or {eid: ONE for eid, _, _ in entities}
+    total = sum(weights.values(), ZERO)
+    return {eid: topup_tax * (w / total) for eid, w in weights.items()}
 
 
 def allocate_blended_cfc_tax(
@@ -280,7 +316,7 @@ def allocate_blended_cfc_tax(
         keys.append((eid, k, is_ce))
         total_key += k
     if total_key <= ZERO:
-        return {eid: ZERO for eid, _, _, _ in cfcs if _}, ZERO
+        return {eid: ZERO for eid, _, _, is_ce in cfcs if is_ce}, ZERO
     alloc: dict[str, Decimal] = {}
     excluded_non_ce = ZERO
     for eid, k, is_ce in keys:
@@ -292,12 +328,75 @@ def allocate_blended_cfc_tax(
     return alloc, excluded_non_ce
 
 
+@dataclass(frozen=True)
+class CreditBasket:
+    """One foreign tax credit basket of the Main Entity's home system (a single basket if there are none)."""
+
+    name: str
+    foreign_income: Decimal  # as included in the Main Entity's taxable income
+    foreign_tax: Decimal
+    credit_brought_forward: Decimal = ZERO
+    allocated_expense: Decimal = ZERO  # home expenses set against this income for the credit limitation
+
+
+@dataclass(frozen=True)
+class HomeTaxResult:
+    taxable_income: Decimal
+    pre_credit_tax: Decimal
+    tax_payable: Decimal
+    domestic_tax: Decimal  # tax without any foreign source income; stays with the Main Entity
+    credit_limit: dict[str, Decimal]
+    allowed_credit: dict[str, Decimal]
+    unused_credit: dict[str, Decimal]
+    allocable_covered_tax: dict[str, Decimal]  # what Art. 4.3.2 moves to PEs and foreign entities
+
+
+def compute_home_tax_with_credits(
+    domestic_income: Decimal,
+    rate: Decimal,
+    baskets: list[CreditBasket],
+) -> HomeTaxResult:
+    """Dec 2023 AG, Steps 1 and 2 of the cross-crediting method (Examples 4.3.2-3 to 4.3.2-13).
+
+    `domestic_income` is after all home expenses, including those allocated to foreign income. A PE's loss that the
+    Main Entity takes over, and the PE's later income up to that loss, count as domestic (Art. 3.4.5).
+    """
+    if domestic_income < ZERO and baskets:
+        raise ValueError("A home loss together with foreign income is not covered by the OECD examples")
+    if len(baskets) > 1 and any(b.foreign_income < ZERO for b in baskets):
+        raise ValueError("Count a loss basket as domestic: the Main Entity takes the loss over (Art. 3.4.5)")
+    taxable = domestic_income + sum((b.foreign_income for b in baskets), ZERO)
+    pre_credit = max(ZERO, taxable) * rate
+    expense = sum((b.allocated_expense for b in baskets), ZERO)
+    limit: dict[str, Decimal] = {}
+    allowed: dict[str, Decimal] = {}
+    unused: dict[str, Decimal] = {}
+    allocable: dict[str, Decimal] = {}
+    for b in baskets:
+        net_foreign = max(ZERO, b.foreign_income - b.allocated_expense)
+        limit[b.name] = min(pre_credit, net_foreign * rate)
+        gross = b.foreign_tax + b.credit_brought_forward
+        allowed[b.name] = min(gross, limit[b.name])
+        unused[b.name] = gross - allowed[b.name]
+        allocable[b.name] = limit[b.name] - allowed[b.name]
+    return HomeTaxResult(
+        taxable_income=taxable,
+        pre_credit_tax=pre_credit,
+        tax_payable=pre_credit - sum(allowed.values(), ZERO),
+        domestic_tax=max(ZERO, domestic_income + expense) * rate,
+        credit_limit=limit,
+        allowed_credit=allowed,
+        unused_credit=unused,
+        allocable_covered_tax=allocable,
+    )
+
+
 def allocate_cross_crediting_tax(
     allocable_covered_tax: Decimal,
     applicable_rate: Decimal,
     items: list[tuple[str, Decimal, Decimal, bool]],
 ) -> tuple[dict[str, Decimal], Decimal]:
-    """Dec 2023 AG Cross-Crediting FTC allocation (Examples 4.3.2-3..6).
+    """Dec 2023 AG cross-crediting method, Steps 3 and 4 (Examples 4.3.2-3 to 4.3.2-13).
 
     `items`: list of (entity_id, foreign_source_income, creditable_foreign_tax, is_constituent_entity).
     Returns (allocated_by_ce, excluded_non_ce_tax).
@@ -339,6 +438,72 @@ def cap_passive_cfc_pushdown(
     return allocated, retained
 
 
+def allocate_transparent_cfc_tax(
+    cfc_tax: Decimal,
+    owners: list[tuple[str, Decimal, bool]],
+) -> tuple[dict[str, Decimal], Decimal]:
+    """Art. 4.3.2(b) and (c): CFC tax on the income of a Flow-through Entity (Examples 4.3.2-14 and 4.3.2-15).
+
+    `owners`: the Reference Entities held by the taxpayer, as (owner_id, ownership_share, treats_as_transparent).
+    Leave out minority owners. The tax follows the income: it moves on to owners that treat the entity as transparent
+    and otherwise stays in the entity. Returns (by_owner, stays_in_flow_through_entity).
+    """
+    total = sum((s for _, s, _ in owners), ZERO)
+    by_owner = {o: cfc_tax * (s / total) for o, s, transparent in owners if transparent}
+    return by_owner, cfc_tax - sum(by_owner.values(), ZERO)
+
+
+def allocate_cfc_tax_in_order(
+    reversal: Decimal,
+    current_tax: Decimal,
+    further_deferred: Decimal,
+    limit: Decimal,
+) -> tuple[Decimal, Decimal, Decimal]:
+    """Dec 2023 AG para. 71.12: order in which the Art. 4.3.3 limit is used up (Example 4.4.1(e)-3, Year 2).
+
+    First the reversal of amounts allocated earlier, then current tax, then new deferred tax.
+    Returns the three amounts allocated to the CFC; the rest stays with the parent.
+    """
+    out: list[Decimal] = []
+    room = limit
+    for amount in (reversal, current_tax, further_deferred):
+        given = min(amount, max(ZERO, room)) if amount > ZERO else amount
+        out.append(given)
+        room -= given
+    return out[0], out[1], out[2]
+
+
+def apply_credit_under_minimum_tax(
+    income: Decimal,
+    rate: Decimal,
+    credit_available: Decimal,
+    minimum_tax_rate: Decimal = ZERO,
+) -> tuple[Decimal, Decimal]:
+    """Domestic tax after a tax credit that may not take the tax below a domestic minimum (Example 4.4.1-1).
+
+    Returns (tax_payable, credit_carried_forward). Under Art. 4.4.1(e) the carry-forward has no effect on Covered Taxes.
+    """
+    tax = max(ZERO, income) * rate
+    used = min(credit_available, max(ZERO, tax - max(ZERO, income) * minimum_tax_rate))
+    return tax - used, credit_available - used
+
+
+def substitute_loss_carryforward_dta(
+    domestic_loss_offset: Decimal,
+    domestic_rate: Decimal,
+    credit_carried_forward: Decimal | None = None,
+) -> Decimal:
+    """Art. 4.4.1(e) Commentary para. 82.3 and 82.4: deferred tax asset for a home loss used against foreign income.
+
+    The lesser of the foreign tax credit carried forward and the loss at the domestic rate, recast to 15%. Leave the
+    credit out for systems that recapture the loss instead of carrying credits forward (Example 4.4.1(e)-2).
+    """
+    dta = domestic_loss_offset * domestic_rate
+    if credit_carried_forward is not None:
+        dta = min(dta, credit_carried_forward)
+    return dta * MINIMUM_RATE / domestic_rate if domestic_rate > MINIMUM_RATE else dta
+
+
 def recast_deferred_tax(
     timing_difference: Decimal,
     domestic_rate: Decimal,
@@ -366,11 +531,15 @@ def track_dtl_recapture(
     method: Literal["FIFO", "LIFO"] = "FIFO",
     pre_transition_dtl: Decimal = ZERO,
     recapture_years: int = DTL_RECAPTURE_YEARS,
+    unclaimed_accrual_years: frozenset[int] = frozenset(),
 ) -> list[DTLTrackingYear]:
     """Art. 4.4.4 & Jun 2024 AG: Track Aggregate DTL Category with 5-year recapture.
 
     Matches OECD Examples 4.4.4-2 (FIFO), 4.4.4-3 (LIFO), 4.4.4-4 (pre-transition FIFO),
     and 4.4.4-5 (pre-transition LIFO) exactly.
+
+    Net increases in `unclaimed_accrual_years` (Year 1 = 1) are left out of the balance, because an Unclaimed Accrual
+    was never counted as Covered Tax; all reversals still count (Art. 4.4.7, Example 4.4.7-2).
     """
     n = len(net_movements)
     results: list[DTLTrackingYear] = []
@@ -382,6 +551,8 @@ def track_dtl_recapture(
 
     for i, mv in enumerate(net_movements):
         yr = i + 1
+        if yr in unclaimed_accrual_years and mv > ZERO:
+            mv = ZERO
         pre_rev = ZERO
         if method == "FIFO":
             # First net decreases absorb pre-Transition Year DTLs (Ex. 4.4.4-4)
@@ -427,7 +598,7 @@ def track_dtl_recapture(
         results.append(
             DTLTrackingYear(
                 year=yr,
-                raw_movement=mv,
+                raw_movement=net_movements[i],
                 pre_transition_reversal=pre_rev,
                 adjusted_movement=adj_mv,
                 outstanding_balance=outstanding,

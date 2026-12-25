@@ -132,7 +132,7 @@ def evaluate_batch_kernel(
                 if gi > 0.0 and ct < 0.0:  # Art. 5.2.1 & Feb 2023 AG: mandatory carry-forward of negative tax
                     neg_tax_cf_out[i, j] = -ct
                     ct = 0.0
-                elif gi < 0.0 and ct < 0.15 * gi:  # Art. 4.1.5: tax below the expected amount in a loss year
+                elif gi <= 0.0 and ct < 0.15 * gi:  # Art. 4.1.5: tax below the expected amount in a year without income
                     if elect_neg_tax_cf[i, j] != 0:
                         neg_tax_cf_out[i, j] = 0.15 * gi - ct
                     else:
@@ -163,9 +163,7 @@ def evaluate_batch_kernel(
                 if upe_has_iir:
                     iir_amt = res * upe_ownership_share[i, j]
                     iir_topup[i, u_idx] += iir_amt
-                    leftover = res - iir_amt
-                    if leftover < 0.0:
-                        leftover = 0.0
+                    leftover = res if upe_ownership_share[i, j] <= 0.0 else 0.0  # Art. 2.5.2: no UTPR
                 else:
                     leftover = res
 

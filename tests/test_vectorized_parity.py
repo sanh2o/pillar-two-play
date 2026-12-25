@@ -221,3 +221,41 @@ def test_vectorized_throughput_50k_x_50_smoke() -> None:
     assert res["total_tax"].shape == (n, j)
     assert np.isfinite(res["total_tax"]).all()
     assert dt < 5.0
+
+
+def _both_engines(income: float, tax: float, *, upe_iir: bool) -> dict[str, tuple[float, float]]:
+    """A parent (J0) with a 60% held subsidiary (J1); J2 applies the UTPR. Returns (exact, fast) top-ups."""
+    z, u8 = np.zeros((1, 3)), np.zeros((1, 3), dtype=np.uint8)
+    share = np.array([[1.0, 0.6, 1.0]])
+    fast = evaluate_batch(
+        fanil=np.array([[0.0, income, 0.0]]), current_tax=np.array([[0.0, tax, 0.0]]), employees=np.array([[0.0, 0.0, 10.0]]),
+        globe_adj=z, qrtc_mttc=z, non_ref_credit=z, dt_adj_recast=z, dtl_recapture=z, payroll=z, tangible_assets=z,
+        avg3_rev=z, avg3_inc=z, cbcr_rev=z, cbcr_pbt=z, cbcr_tax=z,
+        cbcr_prior_failed=u8, de_minimis_elected=u8, cbcr_sh_elected=u8, upe_ownership_share=share,
+        jur_has_qdmtt=np.zeros(3), jur_qdmtt_sh=np.zeros(3), jur_has_iir=np.array([upe_iir, 0, 0]), jur_has_utpr=np.array([0, 0, 1]),
+        upe_jur_idx=np.array([0]), jur_stat_cit=np.full(3, 0.2), fiscal_year=2024,
+    )
+    exact = evaluate_group(MNEGroupInput(
+        "G", 2024,
+        entities=(
+            EntityInput("P", "J0", EntityType.UPE),
+            EntityInput("S", "J1", fanil=Decimal(income), current_tax=Decimal(tax), upe_ownership_share=Decimal("0.6")),
+            EntityInput("U", "J2", employees=Decimal(10)),
+        ),
+        jurisdictions={"J0": JurisdictionRule("J0", has_iir=upe_iir), "J1": JurisdictionRule("J1"), "J2": JurisdictionRule("J2", has_utpr=True)},
+    ))
+    return {
+        "iir": (float(exact.total_iir), float(fast["iir_topup"].sum())),
+        "utpr": (float(exact.total_utpr), float(fast["utpr_topup"].sum())),
+    }
+
+
+def test_no_utpr_for_minority_share_when_parent_applies_iir() -> None:
+    """Art. 2.5.2: the other owners' 40% is charged to nobody. Without an IIR the UTPR takes the full amount."""
+    assert _both_engines(1000.0, 0.0, upe_iir=True) == {"iir": (90.0, 90.0), "utpr": (0.0, 0.0)}
+    assert _both_engines(1000.0, 0.0, upe_iir=False) == {"iir": (0.0, 0.0), "utpr": (150.0, 150.0)}
+
+
+def test_negative_tax_with_exactly_zero_income_is_charged() -> None:
+    """Art. 4.1.5 covers every year without Net GloBE Income, so also an income of exactly zero."""
+    assert _both_engines(0.0, -50.0, upe_iir=False) == {"iir": (0.0, 0.0), "utpr": (50.0, 50.0)}

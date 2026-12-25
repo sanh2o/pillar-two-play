@@ -144,19 +144,20 @@ def test_example_2_2_3_1_inclusion_ratio_and_offset() -> None:
     }
     iir_c, rem_c = allocate_iir_dag("C", D("1000"), ents, edges, jurs)
     assert iir_c == {"B": D("200"), "A": D("700")}
-    assert rem_c == D("100")  # Non-group 10%
+    # The 100 of the non-Group owners is charged to nobody: the UPE applies the IIR, so Art. 2.5.2 leaves no UTPR
+    assert rem_c == D("0")
     iir_d, rem_d = allocate_iir_dag("D", D("500"), ents, edges, jurs)
     assert iir_d == {"A": D("500")}
     assert rem_d == D("0")
 
 
 def test_example_2_2_4_1_reverse_hybrid_inclusion_ratio() -> None:
-    # Art. 3.5.3 removes 40% non-Group income; remaining 60% is 100% owned by Parent Entity
+    # The Parent owns 60%. Art. 3.5.3 removes the other 40% of the income, so its Inclusion Ratio is 60 / 60 = 100%
     ents = (
         EntityInput("P", "CA", EntityType.UPE),
         EntityInput("RH", "CB", EntityType.REVERSE_HYBRID, third_party_share=D("0.4")),
     )
-    edges = (OwnershipEdge("P", "RH", D("1.0"), controlling=True),)
+    edges = (OwnershipEdge("P", "RH", D("0.6"), controlling=True),)
     jurs = {"CA": JurisdictionRule("CA", has_iir=True), "CB": JurisdictionRule("CB", has_iir=False)}
     iir, rem = allocate_iir_dag("RH", D("100"), ents, edges, jurs)
     assert iir == {"P": D("100")}
@@ -228,6 +229,8 @@ def test_example_2_4_1_1_utpr_with_loss_carryforward() -> None:
     assert rows[0]["additional_cash_tax"] == D("40")
     assert rows[1]["additional_cash_tax"] == D("20")
     assert rows[1]["utpr_denial"] == D("0")
+    assert rows[0]["utpr_denial"] == D("300")
+    assert [(r["tax_before"], r["tax_after"]) for r in rows] == [(D("0"), D("40")), (D("0"), D("20"))]
 
 
 def test_example_2_4_2_1_utpr_without_loss_carryforward() -> None:
@@ -238,6 +241,7 @@ def test_example_2_4_2_1_utpr_without_loss_carryforward() -> None:
     assert rows[0]["utpr_denial"] == D("300")
     assert rows[1]["additional_cash_tax"] == D("20")
     assert rows[1]["utpr_denial"] == D("100")
+    assert [(r["tax_before"], r["tax_after"]) for r in rows] == [(D("0"), D("40")), (D("20"), D("40"))]
 
 
 def test_example_2_5_3_1_utpr_residual_amount() -> None:
@@ -275,3 +279,11 @@ def test_example_2_6_4_1_utpr_all_zero_reset() -> None:
     assert y3 == {"B": D("0.5"), "D": D("0.5")}
     y4 = compute_utpr_percentages(factors, {"B": False, "D": False})
     assert y4 == {"B": D("0.5"), "D": D("0.5")}
+
+
+def test_art_2_5_2_no_utpr_when_a_lower_parent_holds_the_upe_interest() -> None:
+    """Commentary to Art. 2.5.2, para. 74: the UPE's whole interest runs through an IIR parent, so no UTPR."""
+    ents = (EntityInput("A", "CA", EntityType.UPE), EntityInput("B", "CB", EntityType.IPE), EntityInput("C", "CC"))
+    edges = (OwnershipEdge("A", "B", D("1"), controlling=True), OwnershipEdge("B", "C", D("0.9"), controlling=True))
+    jurs = {"CA": JurisdictionRule("CA"), "CB": JurisdictionRule("CB", has_iir=True), "CC": JurisdictionRule("CC")}
+    assert allocate_iir_dag("C", D("100"), ents, edges, jurs) == ({"B": D("90")}, D("0"))

@@ -22,6 +22,7 @@ from .constants import (
     ZERO,
 )
 from .income_and_taxes import (
+    allocate_topup_to_entities,
     compute_adjusted_covered_taxes,
     compute_art_415_additional_topup,
     compute_globe_income,
@@ -176,12 +177,16 @@ def evaluate_group(group: MNEGroupInput) -> GloBEGroupResult:
         if residual > ZERO:
             if group.ownership_edges:
                 # Allocate entity-by-entity proportional to positive GloBE income
-                pos_ents = [e for e in ents if entity_results[e.entity_id].globe_income > ZERO]
-                pos_sum = sum((entity_results[e.entity_id].globe_income for e in pos_ents), ZERO)
+                # in a year without Net GloBE Income, to the entities that caused the shortfall (Art. 5.4.3)
+                shares = allocate_topup_to_entities(
+                    [(e.entity_id, entity_results[e.entity_id].globe_income, entity_results[e.entity_id].adj_covered_tax) for e in ents],
+                    residual,
+                    net_globe_income=net_gi,
+                )
                 leftover = ZERO
-                if pos_sum > ZERO:
-                    for e in pos_ents:
-                        share_tax = residual * (entity_results[e.entity_id].globe_income / pos_sum)
+                if shares:
+                    for e in ents:
+                        share_tax = shares.get(e.entity_id, ZERO)
                         ea, rem = allocate_iir_dag(
                             e.entity_id, share_tax, group.entities, group.ownership_edges, group.jurisdictions
                         )
@@ -198,7 +203,7 @@ def evaluate_group(group: MNEGroupInput) -> GloBEGroupResult:
                     iir_amt = residual * upe_share
                     iir_alloc[upe_entities[0].entity_id] = iir_amt
                     iir_by_parent[upe_entities[0].entity_id] += iir_amt
-                    leftover = max(ZERO, residual - iir_amt)
+                    leftover = residual if upe_share <= ZERO else ZERO  # Art. 2.5.2: the UPE applies the IIR, so no UTPR
                 else:
                     leftover = residual
 

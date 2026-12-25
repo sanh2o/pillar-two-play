@@ -6,7 +6,7 @@
 
 | Gate / Experiment | Key Metric | Verdict / Status |
 |---|---|:---:|
-| **G1 Statutory Engine & Fuzzing** | All 105 numbered May 2025 OECD examples have a test: 81 call the engine with the example's figures, 13 with simplified figures, 11 do not use it; `C1–C8` Z3/Hypothesis cliffs; Numba and Decimal agree within `1e-9`, including losses and negative tax | **Corrected 2026-12-25** ([CORRECTIONS.md](CORRECTIONS.md)) |
+| **G1 Statutory Engine & Fuzzing** | All 105 numbered May 2025 OECD examples have a test that calls the engine, compared one by one with the OECD text; `C1–C8` Z3/Hypothesis cliffs; Numba and Decimal agree within `1e-9`, including losses and negative tax | **Corrected 2026-12-25** ([CORRECTIONS.md](CORRECTIONS.md)) |
 | **G2 Population Calibration** | `N = 250,000` MNEs (`1,514,637` cells), `55` ISO-3 jurisdictions, **`0.000000%` L1 error** vs. 2023 OECD CbCR | **Frozen** (`prereg-v1`) |
 | **G3 H1 — QRTC Arms Race** | Central QRTC **`$0.0B`** (erosion `-232.8%`); `low κ` QRTC `$55.3B` (`2024`) / `$116.3B` (`2033`) | **`FALSIFIED`** |
 | **G3 H2 — SBIE Reallocation** | Haven profit share `12.85% → 13.58%` (`-5.71%` rel drop); Dev Hub rev `+11.97%` vs EM `+11.71%` | **`FALSIFIED`** |

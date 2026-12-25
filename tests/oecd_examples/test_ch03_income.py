@@ -22,39 +22,38 @@ from globe_engine import (  # noqa: E402
     compute_intragroup_financing_exclusion,
     compute_pension_adjustment,
     compute_shipping_exclusion,
+    fx_translation_accepted,
 )
 
 D = Decimal
 
 
-def _check_translation_logic(compliant: bool, hyperinflationary: bool, yearly_avg_used: bool) -> bool:
-    """Art. 3.1.2 FX translation logic acceptance check."""
-    if not compliant:
-        return False
-    if hyperinflationary and yearly_avg_used:
-        return False
-    return True
+# Examples 3.1.2-1 to 3.1.2-5 contain no figures: they only say whether a translation method is respected.
 
 
 def test_example_3_1_2_1_contemporaneous_translation() -> None:
-    assert _check_translation_logic(True, False, False) is True
+    assert fx_translation_accepted(follows_accounting_standard=True) is True
 
 
 def test_example_3_1_2_2_monthly_consolidation_yearly_avg() -> None:
-    assert _check_translation_logic(True, False, True) is True
+    assert fx_translation_accepted(follows_accounting_standard=True, uses_yearly_average=True) is True
 
 
 def test_example_3_1_2_3_new_acquisition_yearly_avg() -> None:
-    assert _check_translation_logic(True, False, True) is True
+    assert fx_translation_accepted(follows_accounting_standard=True, uses_yearly_average=True) is True
 
 
 def test_example_3_1_2_4_parallel_translation_logic_3yr() -> None:
-    assert _check_translation_logic(True, False, True) is True
-    assert _check_translation_logic(True, False, False) is True
+    assert fx_translation_accepted(follows_accounting_standard=True, uses_yearly_average=True) is True
+    assert fx_translation_accepted(follows_accounting_standard=True) is True
 
 
 def test_example_3_1_2_5_hyperinflation_rejects_yearly_avg() -> None:
-    assert _check_translation_logic(True, True, True) is False
+    assert fx_translation_accepted(
+        follows_accounting_standard=True, hyperinflationary=True, uses_yearly_average=True
+    ) is False
+    # The B Co Group in the same example is not in a hyperinflationary economy, so its yearly averages are fine
+    assert fx_translation_accepted(follows_accounting_standard=True, uses_yearly_average=True) is True
 
 
 def test_example_3_2_1_b_1_short_term_portfolio() -> None:
@@ -94,9 +93,11 @@ def test_example_3_2_1_b_3_lifo_sale_50_year1() -> None:
 
 
 def test_example_3_2_1_c_1_hedging_excluded_equity_gl() -> None:
-    # Excluded equity gain of 100 reduces GloBE income by 100
-    ent = EntityInput("A", "CA", fanil=D("250"), excluded_equity_gl=D("100"))
-    assert compute_globe_income(ent) == D("150")
+    # The currency loss of 100 on the loan is excluded at Subgroup B Hold Co, which holds the hedged investment
+    tc = compute_globe_income(EntityInput("TC", "CA", fanil=D("1000")))
+    sub_b = compute_globe_income(EntityInput("B", "CB", fanil=D("900"), excluded_equity_gl=D("-100")))
+    assert (tc, sub_b) == (D("1000"), D("1000"))
+    assert D("250") / tc == D("250") / sub_b == D("0.25")
 
 
 def test_example_3_2_1_f_1_asymmetric_fx_para_a() -> None:
@@ -120,6 +121,7 @@ def test_example_3_2_1_f_3_asymmetric_fx_para_c_and_d() -> None:
     assert adj == D("0")
     ent = EntityInput("A", "CA", fanil=D("346"), asymmetric_fx_adj=adj)
     assert compute_globe_income(ent) == D("346")
+    assert round(D("49") / compute_globe_income(ent), 2) == D("0.14")
 
 
 def test_example_3_2_1_i_1_accrued_pension_years_1_and_2() -> None:
@@ -170,6 +172,7 @@ def test_example_3_2_6_1_aggregate_asset_gain_5yr_spread() -> None:
     assert alloc == [D("35"), D("35"), D("60"), D("35"), D("35")]
 
 
+# Examples 3.2.7-1 and 3.2.7-2 give the tax rates but no interest amount; 50 and 40 are ours.
 def test_example_3_2_7_1_intragroup_financing_hybrid_debt() -> None:
     addback = compute_intragroup_financing_exclusion(
         interest_expense=D("50"),

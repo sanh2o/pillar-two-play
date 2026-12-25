@@ -16,6 +16,7 @@ from globe_engine import (  # noqa: E402
     EntityInput,
     JurisdictionElectionState,
     MNEGroupInput,
+    allocate_flow_through_entity,
     compute_3yr_average_annualized,
     compute_lease_carrying_value,
     evaluate_de_minimis,
@@ -54,8 +55,11 @@ def test_example_5_3_4_1_operating_lease_carrying_value() -> None:
 
 
 def test_example_5_3_4_2_cross_border_lease_excluded() -> None:
-    # Asset located outside lessor's jurisdiction -> 0 carve-out for lessor
-    assert compute_lease_carrying_value(D("0"), D("0")) == D("0")
+    # A Co is in Jurisdiction Y but the machine is used in X, so the values of Example 5.3.4-1 give A Co nothing
+    for begin, end, lease in [("1200000", "1120000", "250000"), ("1120000", "1040000", "150000"), ("1040000", "960000", "50000")]:
+        assert compute_lease_carrying_value(
+            D(begin), D(end), lessor_remaining_lease_payments_avg=D(lease), asset_in_owner_jurisdiction=False
+        ) == D("0")
 
 
 def test_example_5_3_4_3_intragroup_same_jur_lease() -> None:
@@ -65,13 +69,11 @@ def test_example_5_3_4_3_intragroup_same_jur_lease() -> None:
 
 
 def test_example_5_3_7_a_1_flow_through_sbie_allocation() -> None:
-    payroll, assets = D("200"), D("400")
-    pe_payroll, pe_assets = payroll * D("0.50"), assets * D("0.50")
-    b2_payroll, b2_assets = payroll * D("0.45"), assets * D("0.45")
-    rem_payroll, rem_assets = payroll * D("0.05"), assets * D("0.05")
-    assert (pe_payroll, pe_assets) == (D("100"), D("200"))
-    assert (b2_payroll, b2_assets) == (D("90"), D("180"))
-    assert (rem_payroll, rem_assets) == (D("10"), D("20"))
+    # B Co 1 is owned 50% by A Co (through the PE), 45% by B Co 2 and 5% by non-Group Entities
+    for amount, pe, b2, rest in [("1000", "500", "450", "50"), ("200", "100", "90", "10"), ("400", "200", "180", "20")]:
+        assert allocate_flow_through_entity(D(amount), pe_share=D("0.50"), owner_shares={"B2": D("0.45")}) == (
+            D(pe), {"B2": D(b2)}, D(rest),
+        )
 
 
 def test_example_5_5_2_1_de_minimis_short_year_annualized() -> None:

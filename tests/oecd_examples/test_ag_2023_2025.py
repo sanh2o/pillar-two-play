@@ -1,9 +1,10 @@
-"""2023-2025 Administrative Guidance tests + 100% coverage audit of all 103 PDF examples.
+"""2023-2025 Administrative Guidance tests and a check that every OECD example has a test.
 
 Independent computational economics and mechanism-design research. Synthetic MNE populations calibrated strictly to public OECD aggregate statistics. Not tax or legal advice.
 """
 from __future__ import annotations
 
+import ast
 from decimal import Decimal
 import re
 import sys
@@ -13,6 +14,7 @@ SRC_DIR = Path(__file__).resolve().parent.parent.parent / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+import globe_engine  # noqa: E402
 from globe_engine import (  # noqa: E402
     EntityInput,
     EntityType,
@@ -92,7 +94,10 @@ def test_ag_utpr_safe_harbour_and_qdmtt_safe_harbour() -> None:
 
 
 def test_all_official_pdf_examples_covered() -> None:
-    """Meta-audit: every numbered Example heading in the May 2025 OECD PDF maps to a test."""
+    """Every numbered example in the May 2025 OECD PDF has its own test, and that test calls a rule of the engine.
+
+    This cannot tell whether a test uses the OECD's figures; that was checked by reading them on 2026-12-25.
+    """
     if not PDF_TEXT_PATH.is_file():
         import pytest
         pytest.skip("OECD PDF extract omitted from public repo; download May 2025 OECD Illustrative Examples to run this meta-audit locally.")
@@ -108,23 +113,31 @@ def test_all_official_pdf_examples_covered() -> None:
                 continue
             pdf_ids.add(f"{art}-{num}")
 
-    # Sanity: official May 2025 PDF contains ~103 distinct numbered examples
-    assert len(pdf_ids) >= 100, f"Parsed too few PDF examples: {len(pdf_ids)}"
+    # Sanity: official May 2025 PDF contains 105 distinct numbered examples
+    assert len(pdf_ids) == 105, f"Parsed too few PDF examples: {len(pdf_ids)}"
 
-    # Gather all test file source text in oecd_examples/
-    all_tests = "\n".join(p.read_text(encoding="utf-8") for p in TESTS_DIR.glob("test_ch*.py"))
+    engine = set(globe_engine.__all__)
+    calls: dict[str, bool] = {}  # test function -> does it reach an engine function, directly or through a helper?
+    for path in sorted(TESTS_DIR.glob("test_ch*.py")):
+        funcs = {n.name: n for n in ast.parse(path.read_text(encoding="utf-8")).body if isinstance(n, ast.FunctionDef)}
+
+        def reaches_engine(name: str, seen: frozenset[str] = frozenset()) -> bool:
+            called = {c.func.id for c in ast.walk(funcs[name]) if isinstance(c, ast.Call) and isinstance(c.func, ast.Name)}
+            rules = {c for c in called & engine if c[0].islower()}  # a rule, not just a data class
+            return bool(rules) or any(reaches_engine(c, seen | {name}) for c in called & funcs.keys() - seen - {name})
+
+        calls.update({n: reaches_engine(n) for n in funcs if n.startswith("test_example_")})
 
     missing: list[str] = []
+    no_engine: list[str] = []
     for eid in sorted(pdf_ids):
-        # Convert e.g. "3.2.1(b)-1" -> "3_2_1_b_1" or check range coverage for 4.3.2-7..15 & 9.1.3-4..7
-        norm = re.sub(r"[().\-]", "_", eid)
-        norm = re.sub(r"_+", "_", norm)
-        if f"test_example_{norm}" in all_tests:
-            continue
-        if eid.startswith("4.3.2-") and int(eid.split("-")[1]) in range(7, 16) and "test_example_4_3_2_7_to_15" in all_tests:
-            continue
-        if eid.startswith("9.1.3-") and int(eid.split("-")[1]) in range(4, 8) and "test_example_9_1_3_4_to_7" in all_tests:
-            continue
-        missing.append(eid)
+        # Convert e.g. "3.2.1(b)-1" -> "3_2_1_b_1"; the test name goes on with words after the number
+        norm = re.sub(r"[().\-]+", "_", eid)
+        tests = [n for n in calls if re.match(rf"test_example_{norm}(?!\d)", n)]
+        if not tests:
+            missing.append(eid)
+        elif not any(calls[n] for n in tests):
+            no_engine.append(eid)
 
-    assert missing == [], f"Uncovered official OECD PDF examples ({len(missing)}): {missing}"
+    assert missing == [], f"OECD examples without a test: {missing}"
+    assert no_engine == [], f"OECD examples whose test never uses the engine: {no_engine}"
