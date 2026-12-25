@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 SRC_DIR = Path(__file__).resolve().parent.parent / "src"
 if str(SRC_DIR) not in sys.path:
@@ -31,7 +32,8 @@ def _rel_err(a: float, b: Decimal) -> float:
     return abs(a - bf) / max(1.0, abs(bf))
 
 
-def test_vectorized_decimal_parity_randomized() -> None:
+@pytest.mark.parametrize("losses", [False, True], ids=["profits", "losses_and_negative_tax"])
+def test_vectorized_decimal_parity_randomized(losses: bool) -> None:
     rng = np.random.default_rng(20261224)
     n_mne = 40
     n_jur = 8
@@ -47,6 +49,10 @@ def test_vectorized_decimal_parity_randomized() -> None:
     globe_adj = rng.uniform(-2e6, 2e6, size=(n_mne, n_jur)).round(2)
     qrtc_mttc = rng.choice([0.0, 1e6, 4e6], size=(n_mne, n_jur)).astype(np.float64)
     current_tax = (fanil * rng.uniform(0.0, 0.28, size=(n_mne, n_jur))).round(2)
+    if losses:
+        fanil = np.where(rng.random(fanil.shape) < 0.5, -fanil, fanil)
+        current_tax = np.where(rng.random(fanil.shape) < 0.5, -current_tax, current_tax)
+    elect_cf = rng.integers(0, 2, size=(n_mne, n_jur), dtype=np.uint8) if losses else np.zeros((n_mne, n_jur), dtype=np.uint8)
     non_ref_credit = rng.choice([0.0, 5e5, 2e6], size=(n_mne, n_jur)).astype(np.float64)
     dt_adj = rng.uniform(-5e5, 5e5, size=(n_mne, n_jur)).round(2)
     dtl_rec = rng.choice([0.0, 1e5], size=(n_mne, n_jur)).astype(np.float64)
@@ -93,6 +99,7 @@ def test_vectorized_decimal_parity_randomized() -> None:
             jur_stat_cit=jur_stat_cit,
             fiscal_year=fy,
             apply_utpr_safe_harbour=True,
+            elect_neg_tax_cf=elect_cf,
         )
 
         jur_rules = {
@@ -140,6 +147,7 @@ def test_vectorized_decimal_parity_randomized() -> None:
                     cbcr_pbt=Decimal(str(cbcr_pbt[i, j])),
                     cbcr_tax=Decimal(str(cbcr_tax[i, j])),
                     cbcr_prior_failed=bool(cbcr_prior_failed[i, j]),
+                    elect_excess_neg_tax_cf=bool(elect_cf[i, j]),
                 )
 
             grp = MNEGroupInput(
@@ -167,6 +175,7 @@ def test_vectorized_decimal_parity_randomized() -> None:
                     _rel_err(float(out["adj_covered_tax"][i, j]), jr.adj_covered_tax),
                     _rel_err(float(out["sbie"][i, j]), jr.sbie),
                     _rel_err(float(out["excess_profit"][i, j]), jr.excess_profit),
+                    _rel_err(float(out["neg_tax_cf_out"][i, j]), jr.excess_neg_tax_cf_out),
                 )
         assert max_rel < 1e-9, f"FY {fy}: max relative error {max_rel:.3e} >= 1e-9"
 

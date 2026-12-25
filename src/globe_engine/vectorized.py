@@ -2,7 +2,11 @@
 
 Matches decimal_engine.evaluate_group within < 1e-9 relative error across
 QRTC/MTTC, Non-Refundable Credits, SBIE 2023-2033+, De Minimis, Transitional
-CbCR Safe Harbour ('once out, always out'), QDMTT + Safe Harbour, IIR, and UTPR.
+CbCR Safe Harbour ('once out, always out'), QDMTT + Safe Harbour, IIR, UTPR, the loss-year
+additional top-up (Art. 4.1.5), and the Excess Negative Tax Expense procedure (Art. 5.2.1, Feb 2023 AG).
+
+Not covered here, only in decimal_engine: carry-forwards from earlier years, the GloBE Loss Election (Art. 4.5),
+prior-year additional top-up, the EUR 750M scope test, subgroups, and ownership chains (POPE/IPE).
 
 Independent computational economics and mechanism-design research. Synthetic MNE populations calibrated strictly to public OECD aggregate statistics. Not tax or legal advice.
 """
@@ -46,6 +50,7 @@ def evaluate_batch_kernel(
     de_minimis_elected: np.ndarray,    # (N, J) uint8/bool
     cbcr_sh_elected: np.ndarray,       # (N, J) uint8/bool
     upe_ownership_share: np.ndarray,   # (N, J)
+    elect_neg_tax_cf: np.ndarray,      # (N, J) uint8/bool: Art. 4.1.5 election to carry forward instead of paying
     jur_has_qdmtt: np.ndarray,         # (J,) uint8/bool
     jur_qdmtt_sh: np.ndarray,          # (J,) uint8/bool
     jur_has_iir: np.ndarray,           # (J,) uint8/bool
@@ -58,7 +63,7 @@ def evaluate_batch_kernel(
     apply_utpr_safe_harbour: bool,
 ) -> tuple[
     np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray,
-    np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray,
+    np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray,
 ]:
     n_mne, n_jur = fanil.shape
     globe_income = np.empty((n_mne, n_jur), dtype=np.float64)
@@ -72,6 +77,7 @@ def evaluate_batch_kernel(
     iir_topup = np.zeros((n_mne, n_jur), dtype=np.float64)
     utpr_topup = np.zeros((n_mne, n_jur), dtype=np.float64)
     total_tax = np.empty((n_mne, n_jur), dtype=np.float64)
+    neg_tax_cf_out = np.zeros((n_mne, n_jur), dtype=np.float64)
 
     etr_thresh = _cbcr_etr_threshold_f64(fiscal_year)
     utpr_sh_yr = apply_utpr_safe_harbour and (2024 <= fiscal_year <= 2026)
@@ -95,7 +101,7 @@ def evaluate_batch_kernel(
             gi = fanil[i, j] + globe_adj[i, j] + qrtc_mttc[i, j]
             ct = current_tax[i, j] - non_ref_credit[i, j] + dt_adj_recast[i, j] - dtl_recapture[i, j]
             globe_income[i, j] = gi
-            adj_covered_tax[i, j] = ct
+            total_tax[i, j] = ct  # what is really owed; the adjusted figure below only drives the top-up
 
             pr_base = payroll[i, j] if payroll[i, j] > 0.0 else 0.0
             ta_base = tangible_assets[i, j] if tangible_assets[i, j] > 0.0 else 0.0
@@ -121,6 +127,18 @@ def evaluate_batch_kernel(
             if cb_ok:
                 cbcr_sh_applied[i, j] = 1
 
+            jur_tu = 0.0
+            if not (dm_ok or cb_ok):
+                if gi > 0.0 and ct < 0.0:  # Art. 5.2.1 & Feb 2023 AG: mandatory carry-forward of negative tax
+                    neg_tax_cf_out[i, j] = -ct
+                    ct = 0.0
+                elif gi < 0.0 and ct < 0.15 * gi:  # Art. 4.1.5: tax below the expected amount in a loss year
+                    if elect_neg_tax_cf[i, j] != 0:
+                        neg_tax_cf_out[i, j] = 0.15 * gi - ct
+                    else:
+                        jur_tu = 0.15 * gi - ct
+            adj_covered_tax[i, j] = ct
+
             if gi > 0.0:
                 e = ct / gi
                 ep = gi - sb if gi > sb else 0.0
@@ -130,7 +148,6 @@ def evaluate_batch_kernel(
             etr[i, j] = e
             excess_profit[i, j] = ep
 
-            jur_tu = 0.0
             if (not dm_ok) and (not cb_ok) and gi > 0.0:
                 tu_pct = 0.15 - e
                 if tu_pct > 0.0:
@@ -167,7 +184,7 @@ def evaluate_batch_kernel(
                     utpr_topup[i, j] += residual_pool * pct
 
         for j in range(n_jur):
-            total_tax[i, j] = adj_covered_tax[i, j] + qdmtt[i, j] + iir_topup[i, j] + utpr_topup[i, j]
+            total_tax[i, j] = total_tax[i, j] + qdmtt[i, j] + iir_topup[i, j] + utpr_topup[i, j]
 
     return (
         globe_income,
@@ -181,6 +198,7 @@ def evaluate_batch_kernel(
         iir_topup,
         utpr_topup,
         total_tax,
+        neg_tax_cf_out,
     )
 
 
@@ -213,6 +231,7 @@ def evaluate_batch(
     jur_stat_cit: np.ndarray,
     fiscal_year: int,
     apply_utpr_safe_harbour: bool = False,
+    elect_neg_tax_cf: np.ndarray | None = None,
 ) -> dict[str, np.ndarray]:
     """Python wrapper around the Numba-parallel GloBE batch kernel."""
     pr_dec, ta_dec = sbie_rates(fiscal_year)
@@ -236,6 +255,7 @@ def evaluate_batch(
         np.ascontiguousarray(de_minimis_elected, dtype=np.uint8),
         np.ascontiguousarray(cbcr_sh_elected, dtype=np.uint8),
         np.ascontiguousarray(upe_ownership_share, dtype=np.float64),
+        np.zeros(np.shape(fanil), dtype=np.uint8) if elect_neg_tax_cf is None else np.ascontiguousarray(elect_neg_tax_cf, dtype=np.uint8),
         np.ascontiguousarray(jur_has_qdmtt, dtype=np.uint8),
         np.ascontiguousarray(jur_qdmtt_sh, dtype=np.uint8),
         np.ascontiguousarray(jur_has_iir, dtype=np.uint8),
@@ -259,5 +279,6 @@ def evaluate_batch(
         "iir_topup",
         "utpr_topup",
         "total_tax",
+        "neg_tax_cf_out",
     )
     return dict(zip(keys, out))

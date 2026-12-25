@@ -84,6 +84,7 @@ def _eval_one_mne_treaty(
     is_pos: np.ndarray,
     profit0: np.ndarray,
     tax0: np.ndarray,
+    charge_loss: bool,
     rate0: np.ndarray,
     rev0: np.ndarray,
     assets0: np.ndarray,
@@ -394,6 +395,8 @@ def _eval_one_mne_treaty(
             tu_pct = (r_min - etr_val) if etr_val < r_min else 0.0
             ep = (gi - sb) if gi > sb else 0.0
             loc_tu_raw[t] = tu_pct * ep * taper
+        elif globe_enabled and charge_loss and not smooth_taper and p < 0.0 and ct < r_min * p and not rev0[idx] < 10_000_000.0:
+            loc_tu_raw[t] = r_min * p - ct  # Art. 4.1.5; tapered designs charge nothing at or below zero income
 
     # Charging Cascade: (1 - formulary_blend) jurisdictional + formulary_blend pure formulary
     jur_share = 1.0 - formulary_blend
@@ -473,6 +476,7 @@ def _eval_treaty_kernel(
     is_pos: np.ndarray,
     profit0: np.ndarray,
     tax0: np.ndarray,
+    charge_loss: bool,
     rate0: np.ndarray,
     rev0: np.ndarray,
     assets0: np.ndarray,
@@ -527,7 +531,7 @@ def _eval_treaty_kernel(
         loc_rev = np.empty(n_jur, dtype=np.float64)
         for i in range(i_start, i_end):
             k, u_j, iir_w = _eval_one_mne_treaty(
-                i, mne_indptr, upe_jur, jur_idx, weight, is_pos, profit0, tax0, rate0, rev0,
+                i, mne_indptr, upe_jur, jur_idx, weight, is_pos, profit0, tax0, charge_loss, rate0, rev0,
                 assets0, payroll0, cit0, has_iir, has_utpr, wages, eta_cit,
                 cit, qdmtt, qrtc, subsidy,
                 globe_enabled, behavioral_br, kappa_pay, kappa_ast, kappa_qrtc, kappa_blend,
@@ -576,6 +580,7 @@ def _eval_treaty_single_jur_kernel(
     is_pos: np.ndarray,
     profit0: np.ndarray,
     tax0: np.ndarray,
+    charge_loss: bool,
     rate0: np.ndarray,
     rev0: np.ndarray,
     assets0: np.ndarray,
@@ -635,7 +640,7 @@ def _eval_treaty_single_jur_kernel(
         for m_pos in range(p_start, p_end):
             i = jur_mne_ids[m_pos]
             k, u_j, iir_w = _eval_one_mne_treaty(
-                i, mne_indptr, upe_jur, jur_idx, weight, is_pos, profit0, tax0, rate0, rev0,
+                i, mne_indptr, upe_jur, jur_idx, weight, is_pos, profit0, tax0, charge_loss, rate0, rev0,
                 assets0, payroll0, cit0, has_iir, has_utpr, wages, eta_cit,
                 cit, qdmtt, qrtc, subsidy,
                 globe_enabled, behavioral_br, kappa_pay, kappa_ast, kappa_qrtc, kappa_blend,
@@ -690,7 +695,7 @@ def evaluate_treaty_game(
     utpr_sh_yr = apply_utpr_safe_harbour and (2024 <= spec.fiscal_year <= 2026)
     mat = _eval_treaty_kernel(
         pop.mne_indptr, pop.upe_jur, pop.jur_idx, pop.weight, pop.is_pos,
-        pop.profit0, pop.tax0, pop.rate0, pop.rev0, pop.assets0, pop.payroll0,
+        pop.profit0, pop.tax0, pop.charge_loss_topup, pop.rate0, pop.rev0, pop.assets0, pop.payroll0,
         pop.cit0, pop.has_iir, pop.has_utpr, pop.wages, pop.eta_cit,
         np.ascontiguousarray(policy.cit, dtype=np.float64),
         np.ascontiguousarray(policy.qdmtt, dtype=np.float64),
@@ -731,7 +736,7 @@ def evaluate_treaty_single_jur_csr(
         _eval_treaty_single_jur_kernel(
             int(target_j), pop.jur_mne_indptr, pop.jur_mne_ids,
             pop.mne_indptr, pop.upe_jur, pop.jur_idx, pop.weight, pop.is_pos,
-            pop.profit0, pop.tax0, pop.rate0, pop.rev0, pop.assets0, pop.payroll0,
+            pop.profit0, pop.tax0, pop.charge_loss_topup, pop.rate0, pop.rev0, pop.assets0, pop.payroll0,
             pop.cit0, pop.has_iir, pop.has_utpr, pop.wages, pop.eta_cit,
             np.ascontiguousarray(policy.cit, dtype=np.float64),
             np.ascontiguousarray(policy.qdmtt, dtype=np.float64),

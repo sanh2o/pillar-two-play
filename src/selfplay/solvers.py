@@ -696,7 +696,7 @@ def verify_decimal_spotcheck(pop: CSRPopulation, pol: PolicyProfile, *, fiscal_y
                 avg3_income=Decimal(str(gi)),
                 de_minimis_elected=True,
                 cbcr_sh_elected=False,
-                elect_excess_neg_tax_cf=True,
+                elect_excess_neg_tax_cf=not pop.charge_loss_topup,
             )
             if is_pos and p0 > 0:
                 dm_ok = (rev < 10_000_000.0) and (gi < 1_000_000.0)
@@ -709,6 +709,8 @@ def verify_decimal_spotcheck(pop: CSRPopulation, pol: PolicyProfile, *, fiscal_y
                     numba_tax += ct + tu
             else:
                 numba_tax += ct
+                if pop.charge_loss_topup and p0 < 0.0 and not rev < 10_000_000.0:
+                    numba_tax += max(0.0, 0.15 * p0 - ct)
 
         grp = MNEGroupInput(
             group_id=f"SPOT_{i}",

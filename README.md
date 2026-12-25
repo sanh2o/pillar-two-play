@@ -14,7 +14,7 @@ Frozen prior to self-play in [`docs/PREREG_V1.md`](docs/PREREG_V1.md) (local tag
 
 | Gate / Experiment | Key Finding | Verdict / Status |
 |---|---|:---:|
-| **G1 Statutory Engine & Fuzzing** | 100% numbered May 2025 OECD Illustrative Examples; `C1–C8` Z3/Hypothesis cliffs; `1.94e-16` Numba-vs-Decimal parity | **Verified** |
+| **G1 Statutory Engine & Fuzzing** | All 105 numbered May 2025 OECD examples have a test: 81 call the engine with the example's figures, 13 with simplified figures, 11 do not use it; `C1–C8` Z3/Hypothesis cliffs; Numba and Decimal agree within `1e-9`, including losses and negative tax | **Corrected 2026-12-25** ([details](docs/CORRECTIONS.md)) |
 | **G2 Population Calibration** | `N = 250,000` MNEs (`1,514,637` cells), `55` ISO-3 jurisdictions, **`0.000000%` L1 error** vs. 2023 OECD CbCR Table I | **Frozen (`prereg-v1`)** |
 | **G3 H1 — QRTC Arms Race** | Central QRTC **`$0.0B`** (erosion `-232.8%`); `low κ` QRTC `$55.3B` (`2024`) / `$116.3B` (`2033`) | **`FALSIFIED`** |
 | **G3 H2 — SBIE Reallocation** | Haven profit share `12.85% → 13.58%` (`-5.71%` rel drop); Dev Hub rev `+11.97%` vs EM `+11.71%` | **`FALSIFIED`** |
@@ -45,7 +45,7 @@ Frozen prior to self-play in [`docs/PREREG_V1.md`](docs/PREREG_V1.md) (local tag
 - `docs/` — Frozen `PREREG_V1.md`, `G1_CLIFF_CATALOG.md`, `G2_CALIBRATION_AUDIT.md`, `G3_EQUILIBRIUM_REPORT.md`, `G4_PARETO_REPORT.md`, `EXECUTIVE_BRIEF.md`, `SHORT_60S.md`
 - `paper/` — LaTeX source, reproducible matplotlib figure script, and compiled 6-page monograph `pillar_two_play.pdf`
 - `site/` — Zero-CDN static D3 v7 interactive observatory served on GitHub Pages
-- `tests/` — Official OECD Illustrative Examples suite, vectorized parity test, Z3/Hypothesis verified cliff tests, and public release integrity tests
+- `tests/` — OECD Illustrative Examples tests (limits in `docs/CORRECTIONS.md`), vectorized parity test, Z3/Hypothesis verified cliff tests, and public release integrity tests
 
 ## Quickstart & Reproducibility
 

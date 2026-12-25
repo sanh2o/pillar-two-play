@@ -28,10 +28,13 @@ D = Decimal
 def test_example_5_2_1_1_excess_neg_tax_positive_year() -> None:
     # Year 1: GI 200, negative tax -15 -> removed, ACT=0, ETR=0%, Top-up=30, CF=15
     # Year 2: GI 100, reversing DTA 15, minus CF 15 -> ACT=0, ETR=0%, Top-up=15
+    grp_y1 = MNEGroupInput("G", 2024, entities=(EntityInput("X", "JX", fanil=D("200"), dt_adj_recast=D("-15")),))
+    y1 = evaluate_group(grp_y1).jurisdiction_results[("JX", "STANDARD")]
+    assert (y1.adj_covered_tax, y1.etr, y1.jurisdictional_topup_tax, y1.excess_neg_tax_cf_out) == (D("0"), D("0"), D("30"), D("15"))
     grp_y2 = MNEGroupInput(
         "G", 2024,
         entities=(EntityInput("X", "JX", fanil=D("100"), current_tax=D("15")),),
-        elections={"JX": JurisdictionElectionState(excess_neg_tax_cf_in=D("15"))},
+        elections={"JX": JurisdictionElectionState(excess_neg_tax_cf_in=y1.excess_neg_tax_cf_out)},
     )
     jr = evaluate_group(grp_y2).jurisdiction_results[("JX", "STANDARD")]
     assert jr.adj_covered_tax == D("0")

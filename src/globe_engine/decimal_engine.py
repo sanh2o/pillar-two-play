@@ -155,6 +155,11 @@ def evaluate_group(group: MNEGroupInput) -> GloBEGroupResult:
             excess_neg_cf_out += new_cf
             jur_topup = add_topup
         else:
+            if adj_ct < ZERO:
+                # Art. 5.2.1 & Feb 2023 AG (OECD Example 5.2.1-1): with GloBE Income, the Excess Negative Tax Expense
+                # procedure is mandatory. The negative tax leaves this year's ETR and is carried forward.
+                excess_neg_cf_out += -adj_ct
+                adj_ct = ZERO
             etr = adj_ct / net_gi
             topup_pct = max(ZERO, MINIMUM_RATE - etr)
             excess_profit = max(ZERO, net_gi - sbie)

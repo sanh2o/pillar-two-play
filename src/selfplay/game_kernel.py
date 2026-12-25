@@ -80,6 +80,8 @@ class CSRPopulation:
     has_utpr: np.ndarray       # (J,) uint8
     wages: np.ndarray          # (J,) float64
     eta_cit: np.ndarray        # (J,) float64 revealed-preference domestic CIT semi-elasticity
+    # Art. 4.1.5: False = every group elects the Excess Negative Tax Expense carry-forward, so no top-up in a loss year
+    charge_loss_topup: bool = False
 
 
 @dataclass
@@ -238,6 +240,7 @@ def build_subsample_csr(pop: CSRPopulation, stride: int = 10) -> CSRPopulation:
         has_utpr=pop.has_utpr.copy(),
         wages=pop.wages.copy(),
         eta_cit=pop.eta_cit.copy(),
+        charge_loss_topup=pop.charge_loss_topup,
     )
 
 
@@ -272,6 +275,7 @@ def _eval_one_mne_to_arrays(
     is_pos: np.ndarray,
     profit0: np.ndarray,
     tax0: np.ndarray,
+    charge_loss: bool,
     rate0: np.ndarray,
     rev0: np.ndarray,
     assets0: np.ndarray,
@@ -526,6 +530,8 @@ def _eval_one_mne_to_arrays(
                 tu_pct = _softplus(0.15 - etr_val, smooth_beta) if smooth_beta > 0.0 else (0.15 - etr_val if etr_val < 0.15 else 0.0)
                 ep = _softplus(gi - sb, smooth_beta / 1e6 if smooth_beta > 0.0 else 0.0) if smooth_beta > 0.0 else (gi - sb if gi > sb else 0.0)
                 jur_tu = tu_pct * ep
+        elif globe_enabled and charge_loss and p < 0.0 and ct < 0.15 * p and not rev0[idx] < 10_000_000.0:
+            jur_tu = 0.15 * p - ct  # Art. 4.1.5 additional top-up when the carry-forward is not elected
 
         qd = jur_tu * qdmtt[j] if jur_tu > 0.0 else 0.0
         loc_qd[t] = qd
@@ -564,6 +570,7 @@ def _evaluate_csr_kernel(
     is_pos: np.ndarray,
     profit0: np.ndarray,
     tax0: np.ndarray,
+    charge_loss: bool,
     rate0: np.ndarray,
     rev0: np.ndarray,
     assets0: np.ndarray,
@@ -616,7 +623,7 @@ def _evaluate_csr_kernel(
 
         for i in range(i_start, i_end):
             k, u_j, iir_w = _eval_one_mne_to_arrays(
-                i, mne_indptr, upe_jur, jur_idx, weight, is_pos, profit0, tax0, rate0, rev0,
+                i, mne_indptr, upe_jur, jur_idx, weight, is_pos, profit0, tax0, charge_loss, rate0, rev0,
                 assets0, payroll0, cit0, has_iir, has_utpr, wages, eta_cit,
                 cit, qdmtt, qrtc, subsidy,
                 globe_enabled, behavioral_br, kappa_pay, kappa_ast, kappa_qrtc, kappa_blend,
@@ -665,6 +672,7 @@ def _evaluate_single_jur_kernel(
     is_pos: np.ndarray,
     profit0: np.ndarray,
     tax0: np.ndarray,
+    charge_loss: bool,
     rate0: np.ndarray,
     rev0: np.ndarray,
     assets0: np.ndarray,
@@ -723,7 +731,7 @@ def _evaluate_single_jur_kernel(
         for m_pos in range(p_start, p_end):
             i = jur_mne_ids[m_pos]
             k, u_j, iir_w = _eval_one_mne_to_arrays(
-                i, mne_indptr, upe_jur, jur_idx, weight, is_pos, profit0, tax0, rate0, rev0,
+                i, mne_indptr, upe_jur, jur_idx, weight, is_pos, profit0, tax0, charge_loss, rate0, rev0,
                 assets0, payroll0, cit0, has_iir, has_utpr, wages, eta_cit,
                 cit, qdmtt, qrtc, subsidy,
                 globe_enabled, behavioral_br, kappa_pay, kappa_ast, kappa_qrtc, kappa_blend,
@@ -778,7 +786,7 @@ def evaluate_game(
     utpr_sh_yr = apply_utpr_safe_harbour and (2024 <= fiscal_year <= 2026)
     mat = _evaluate_csr_kernel(
         pop.mne_indptr, pop.upe_jur, pop.jur_idx, pop.weight, pop.is_pos,
-        pop.profit0, pop.tax0, pop.rate0, pop.rev0, pop.assets0, pop.payroll0,
+        pop.profit0, pop.tax0, pop.charge_loss_topup, pop.rate0, pop.rev0, pop.assets0, pop.payroll0,
         pop.cit0, pop.has_iir, pop.has_utpr, pop.wages, pop.eta_cit,
         np.ascontiguousarray(policy.cit, dtype=np.float64),
         np.ascontiguousarray(policy.qdmtt, dtype=np.float64),
@@ -818,7 +826,7 @@ def evaluate_single_jur_welfare_csr(
         _evaluate_single_jur_kernel(
             int(target_j), pop.jur_mne_indptr, pop.jur_mne_ids,
             pop.mne_indptr, pop.upe_jur, pop.jur_idx, pop.weight, pop.is_pos,
-            pop.profit0, pop.tax0, pop.rate0, pop.rev0, pop.assets0, pop.payroll0,
+            pop.profit0, pop.tax0, pop.charge_loss_topup, pop.rate0, pop.rev0, pop.assets0, pop.payroll0,
             pop.cit0, pop.has_iir, pop.has_utpr, pop.wages, pop.eta_cit,
             np.ascontiguousarray(policy.cit, dtype=np.float64),
             np.ascontiguousarray(policy.qdmtt, dtype=np.float64),
