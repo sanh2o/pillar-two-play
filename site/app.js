@@ -95,9 +95,9 @@
     const kpis = [
       { cls: "indigo", label: "Pre-GloBE Tax Base (2023)", val: fmtB(pre.net_tax_rev_b), sub: "55 jurisdictions · OECD CbCR Table I" },
       { cls: "teal", label: "Static GloBE 2024 Gain", val: "+" + fmtB(st.net_gain_vs_pre_globe_b), sub: "No behavioral / sovereign reaction" },
-      { cls: "sage", label: "Central Nash Net Rev", val: fmtB(c24.net_tax_rev_b), sub: fmtPct(c24.retention_vs_static_pct) + " vs. static · QRTC " + fmtB(c24.qrtc_outlay_b) },
-      { cls: "amber", label: "Low-κ QRTC Outlay", val: fmtB(l24.qrtc_outlay_b), sub: "High-mobility stress regime (λ = 0.25)" },
-      { cls: "terracotta", label: "Preregistered Verdicts", val: `H1:${DATA.hypotheses.H1.verdict[0]} · H2:${DATA.hypotheses.H2.verdict[0]} · H3:${DATA.hypotheses.H3.verdict[0]}`, sub: "Frozen prereg-v1 (zero edits)" },
+      { cls: "sage", label: "Central Nash Net Rev (withdrawn)", val: fmtB(c24.net_tax_rev_b), sub: fmtPct(c24.retention_vs_static_pct) + " vs. static · QRTC " + fmtB(c24.qrtc_outlay_b) },
+      { cls: "amber", label: "Low-κ QRTC Outlay (withdrawn)", val: fmtB(l24.qrtc_outlay_b), sub: "High-mobility stress regime (λ = 0.25)" },
+      { cls: "terracotta", label: "Preregistered Verdicts", val: `H1:open · H2:${DATA.hypotheses.H2.verdict[0]} · H3:${DATA.hypotheses.H3.verdict[0]}`, sub: "After the correction of 25 Dec 2026" },
     ];
     document.getElementById("headline-kpis").innerHTML = kpis.map((k) =>
       `<div class="kpi-card ${k.cls}"><div class="kpi-label">${k.label}</div><div class="kpi-value">${k.val}</div><div class="kpi-sub">${k.sub}</div></div>`
@@ -409,7 +409,7 @@
   function renderMethods() {
     const h = DATA.hypotheses;
     const hRows = [
-      { id: "H1", v: h.H1.verdict, ev: `Central erosion ${h.H1.central_erosion_pct.toFixed(1)}% (low: ${h.H1.low_erosion_pct.toFixed(1)}%, high: ${h.H1.high_erosion_pct.toFixed(1)}%); central QRTC ${fmtB(h.H1.central_qrtc_outlay_b)}`, cr: h.H1.criterion },
+      { id: "H1", v: "NOT SETTLED", ev: `As published (falsified): central erosion ${h.H1.central_erosion_pct.toFixed(1)}% (low: ${h.H1.low_erosion_pct.toFixed(1)}%, high: ${h.H1.high_erosion_pct.toFixed(1)}%); central QRTC ${fmtB(h.H1.central_qrtc_outlay_b)}`, cr: h.H1.criterion },
       { id: "H2", v: h.H2.verdict, ev: `Haven share ${h.H2.haven_profit_share_pre_pct.toFixed(2)}% → ${h.H2.haven_profit_share_eq_pct.toFixed(2)}%; Dev ${h.H2.developed_hub_rev_gain_pct.toFixed(2)}% vs EM ${h.H2.developing_market_rev_gain_pct.toFixed(2)}%`, cr: h.H2.criterion },
       { id: "H3", v: h.H3.verdict, ev: h.H3.qualifying_mechanisms.length ? h.H3.qualifying_mechanisms.join(", ") : "None qualified", cr: h.H3.criterion },
     ];

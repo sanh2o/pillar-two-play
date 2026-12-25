@@ -2,6 +2,26 @@
 
 > Independent computational economics and mechanism-design research. Synthetic MNE populations calibrated strictly to public OECD aggregate statistics. Not tax or legal advice.
 
+## 2026-12-25, third correction: profit created from nothing
+
+**The world revenue result ($1,941bn) is withdrawn, and H1 is no longer settled. H2 and H3 stand.**
+
+In the G3 and G4 game model, a country that cut its tax rate gained up to 50% more company profit, and no other country lost any. At the published equilibrium world profit was $11,402bn instead of $7,077bn (+61%). We corrected this in two ways, with the rule for judging the outcome written down first. In the first, a country gains only what the same company groups lose elsewhere. In the second, there is no such response.
+
+| Central friction, λ = 0.25, 2024 | As published | Gains taken from elsewhere | No response |
+|---|---:|---:|---:|
+| World profit ($bn; 7,077 before) | 11,402 | 7,077 | 7,077 |
+| World net revenue ($bn; 1,611 before) | 1,941 | 1,476 | 2,497 |
+| H1, refundable credits erode revenue | falsified | supported | falsified |
+| H2, profit moves from havens to hubs | falsified | falsified | falsified |
+| H3, a simpler treaty does as well | supported | supported | supported |
+
+- The corrected figures lie on both sides of the starting revenue, so the model cannot say whether revenue rises or falls.
+- Also withdrawn: the $55.3bn to $116.3bn leak through refundable credits, the claim that 99.5% of it can be closed, and the 11.87% floor of M3.
+- The rules engine, the cliffs (C1 to C8) and the synthetic population are not affected.
+
+The published tables stay in the G3 and G4 reports for the record. All results, limits and cases that missed the accuracy limit: [PROFIT_CONSERVATION.md](PROFIT_CONSERVATION.md).
+
 ## 2026-12-25, second correction: the OECD examples
 
 After the first correction we compared every test of an OECD example with the OECD text, and checked the rules we changed in the consolidated Commentary (2023). **No published result changes:** the study uses wholly owned groups without ownership chains, and for such groups the old and new fast engine give identical values (144 million compared). The faults below matter to anyone who uses the engine for other groups.

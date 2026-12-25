@@ -2,6 +2,8 @@
 
 > Independent computational economics and mechanism-design research. Synthetic MNE populations calibrated strictly to public OECD aggregate statistics. Not tax or legal advice.
 
+> **Do not produce this version.** Beats 3, 4 and 5 use results withdrawn on 25 December 2026. See [CORRECTIONS.md](CORRECTIONS.md).
+
 **Format:** 5 beats × 12 seconds (`60 s` total, vertical `9:16` or wide `16:9`, Mid-Tone Mineral Editorial `#E6E2D9 / #2A343B / #1A6B6D / #C0553A`). Strictly neutral, citation-backed narration; zero named real companies.
 
 ---

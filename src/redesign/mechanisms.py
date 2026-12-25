@@ -32,6 +32,7 @@ from globe_engine.constants import sbie_rates  # noqa: E402
 from selfplay.game_kernel import (  # noqa: E402
     BASE_MULT_MAX,
     BASE_MULT_MIN,
+    BASE_RESPONSES,
     CIT_MAX,
     CIT_MIN,
     DELTA_K,
@@ -85,6 +86,7 @@ def _eval_one_mne_treaty(
     profit0: np.ndarray,
     tax0: np.ndarray,
     charge_loss: bool,
+    base_mode: int,
     rate0: np.ndarray,
     rev0: np.ndarray,
     assets0: np.ndarray,
@@ -140,6 +142,7 @@ def _eval_one_mne_treaty(
     utpr_sh_active = globe_enabled and utpr_sh_yr and (cit[u_j] >= 0.20)
 
     tot_pos_p0 = 0.0
+    sum_own_p0 = 0.0
     tot_pay0 = 0.0
     tot_ast0 = 0.0
     for t in range(k):
@@ -169,11 +172,12 @@ def _eval_one_mne_treaty(
                     bmult = BASE_MULT_MIN
                 elif bmult > BASE_MULT_MAX:
                     bmult = BASE_MULT_MAX
-                p_adj = p0 * bmult
+                p_adj = p0 * bmult if base_mode != 2 else p0
             else:
                 p_adj = p0
             loc_p[t] = p_adj
             tot_pos_p0 += p_adj
+            sum_own_p0 += p0
         else:
             loc_r[t] = 0.0
             loc_p[t] = p0
@@ -188,6 +192,13 @@ def _eval_one_mne_treaty(
         loc_qd[t] = 0.0
         loc_utpr[t] = 0.0
         loc_tu_raw[t] = 0.0
+
+    if behavioral_br and base_mode == 1 and tot_pos_p0 > 0.0:  # hold the group's profit total fixed
+        fix = sum_own_p0 / tot_pos_p0
+        for t in range(k):
+            if loc_p[t] > 0.0:
+                loc_p[t] *= fix
+        tot_pos_p0 = sum_own_p0
 
     if behavioral_br:
         # 1. QRTC uptake (Art. 3.2.4 asymmetric vs. symmetric Covered Taxes deduction)
@@ -477,6 +488,7 @@ def _eval_treaty_kernel(
     profit0: np.ndarray,
     tax0: np.ndarray,
     charge_loss: bool,
+    base_mode: int,
     rate0: np.ndarray,
     rev0: np.ndarray,
     assets0: np.ndarray,
@@ -531,7 +543,7 @@ def _eval_treaty_kernel(
         loc_rev = np.empty(n_jur, dtype=np.float64)
         for i in range(i_start, i_end):
             k, u_j, iir_w = _eval_one_mne_treaty(
-                i, mne_indptr, upe_jur, jur_idx, weight, is_pos, profit0, tax0, charge_loss, rate0, rev0,
+                i, mne_indptr, upe_jur, jur_idx, weight, is_pos, profit0, tax0, charge_loss, base_mode, rate0, rev0,
                 assets0, payroll0, cit0, has_iir, has_utpr, wages, eta_cit,
                 cit, qdmtt, qrtc, subsidy,
                 globe_enabled, behavioral_br, kappa_pay, kappa_ast, kappa_qrtc, kappa_blend,
@@ -581,6 +593,7 @@ def _eval_treaty_single_jur_kernel(
     profit0: np.ndarray,
     tax0: np.ndarray,
     charge_loss: bool,
+    base_mode: int,
     rate0: np.ndarray,
     rev0: np.ndarray,
     assets0: np.ndarray,
@@ -640,7 +653,7 @@ def _eval_treaty_single_jur_kernel(
         for m_pos in range(p_start, p_end):
             i = jur_mne_ids[m_pos]
             k, u_j, iir_w = _eval_one_mne_treaty(
-                i, mne_indptr, upe_jur, jur_idx, weight, is_pos, profit0, tax0, charge_loss, rate0, rev0,
+                i, mne_indptr, upe_jur, jur_idx, weight, is_pos, profit0, tax0, charge_loss, base_mode, rate0, rev0,
                 assets0, payroll0, cit0, has_iir, has_utpr, wages, eta_cit,
                 cit, qdmtt, qrtc, subsidy,
                 globe_enabled, behavioral_br, kappa_pay, kappa_ast, kappa_qrtc, kappa_blend,
@@ -695,7 +708,7 @@ def evaluate_treaty_game(
     utpr_sh_yr = apply_utpr_safe_harbour and (2024 <= spec.fiscal_year <= 2026)
     mat = _eval_treaty_kernel(
         pop.mne_indptr, pop.upe_jur, pop.jur_idx, pop.weight, pop.is_pos,
-        pop.profit0, pop.tax0, pop.charge_loss_topup, pop.rate0, pop.rev0, pop.assets0, pop.payroll0,
+        pop.profit0, pop.tax0, pop.charge_loss_topup, BASE_RESPONSES[pop.base_response], pop.rate0, pop.rev0, pop.assets0, pop.payroll0,
         pop.cit0, pop.has_iir, pop.has_utpr, pop.wages, pop.eta_cit,
         np.ascontiguousarray(policy.cit, dtype=np.float64),
         np.ascontiguousarray(policy.qdmtt, dtype=np.float64),
@@ -736,7 +749,7 @@ def evaluate_treaty_single_jur_csr(
         _eval_treaty_single_jur_kernel(
             int(target_j), pop.jur_mne_indptr, pop.jur_mne_ids,
             pop.mne_indptr, pop.upe_jur, pop.jur_idx, pop.weight, pop.is_pos,
-            pop.profit0, pop.tax0, pop.charge_loss_topup, pop.rate0, pop.rev0, pop.assets0, pop.payroll0,
+            pop.profit0, pop.tax0, pop.charge_loss_topup, BASE_RESPONSES[pop.base_response], pop.rate0, pop.rev0, pop.assets0, pop.payroll0,
             pop.cit0, pop.has_iir, pop.has_utpr, pop.wages, pop.eta_cit,
             np.ascontiguousarray(policy.cit, dtype=np.float64),
             np.ascontiguousarray(policy.qdmtt, dtype=np.float64),

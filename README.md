@@ -12,16 +12,20 @@
 
 Frozen prior to self-play in [`docs/PREREG_V1.md`](docs/PREREG_V1.md) (local tag `prereg-v1`, SHA-256 `96542fd00ee7780b841e8f66ceed0d3fb79e2f447d46fae4481b4a365b5d6da0`, preserved byte-for-byte in this repository).
 
+> **Correction, 25 December 2026.** The game model created world profit from nothing (+61%). The published revenue of $1,941bn is withdrawn, H1 is not settled, and H2 and H3 stand. Where two figures are given below, they come from two corrected versions. Details: [docs/CORRECTIONS.md](docs/CORRECTIONS.md).
+
 | Gate / Experiment | Key Finding | Verdict / Status |
 |---|---|:---:|
 | **G1 Statutory Engine & Fuzzing** | All 105 numbered May 2025 OECD examples have a test that calls the engine, compared one by one with the OECD text; `C1–C8` Z3/Hypothesis cliffs; Numba and Decimal agree within `1e-9`, including losses and negative tax | **Corrected 2026-12-25** ([details](docs/CORRECTIONS.md)) |
 | **G2 Population Calibration** | `N = 250,000` MNEs (`1,514,637` cells), `55` ISO-3 jurisdictions, **`0.000000%` L1 error** vs. 2023 OECD CbCR Table I | **Frozen (`prereg-v1`)** |
-| **G3 H1 — QRTC Arms Race** | Central QRTC **`$0.0B`** (erosion `-232.8%`); `low κ` QRTC `$55.3B` (`2024`) / `$116.3B` (`2033`) | **`FALSIFIED`** |
-| **G3 H2 — SBIE Reallocation** | Haven profit share `12.85% → 13.58%` (`-5.71%` rel drop); Dev Hub rev `+11.97%` vs EM `+11.71%` | **`FALSIFIED`** |
-| **G3 Robustness (`128`-pt Sobol)** | Median net rev **`$1,983.7B`** (`p5–p95`: `$1,934.2B–$2,037.5B`); 3-solver spread `0.12%` | **18/18 `< 0.07%` `ε-Nash`** |
-| **G4 H3 — Treaty Simplification** | `M3` (`4` clauses, `r* = 11.87%`, `95.22%`, `0` cliffs) & `M5` (`5` clauses, `95.94%`, `0` cliffs, EM `36.77%`) | **`SUPPORTED`** (`7` qualify) |
+| **G3 H1 — QRTC Arms Race** | Two corrected versions disagree: in one, tax rate cuts (not credits) erode revenue by 236% of the expected gain; in the other nothing erodes | **Not settled** (published: falsified) |
+| **G3 H2 — SBIE Reallocation** | Haven profit share rises from `12.85%` to `15.93%` in one version; in the other it falls to `12.34%`, but developing markets gain more than developed hubs (`44.4%` against `39.9%`) | **`FALSIFIED`** in both |
+| **G3 World revenue** | `$1,476bn` or `$2,497bn`, against `$1,611bn` before the rules: the direction depends on an assumed response of profit to tax rates | **Withdrawn** (published: `$1,941bn`) |
+| **G4 H3 — Treaty Simplification** | A 5-clause formulary minimum tax (`M5`) without cliffs keeps `126.7%` or `99.9%` of enacted GloBE's revenue | **`SUPPORTED`** in both |
 
-### Six Candidate Treaty Families (Central κ, λ = 0.25, Full `N = 250,000`)
+### Six Candidate Treaty Families, as first published (Central κ, λ = 0.25, Full `N = 250,000`)
+
+These figures come from the uncorrected model and are kept for the record. Corrected results: [docs/PROFIT_CONSERVATION.md](docs/PROFIT_CONSERVATION.md).
 
 | Mechanism | Clauses | Floor `r*` | Cliffs | Central Rev ($B) | Retained | EM Share | Low-κ QRTC ($B) | `ε-Nash` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

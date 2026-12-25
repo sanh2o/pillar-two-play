@@ -2,6 +2,8 @@
 
 > Independent computational economics and mechanism-design research. Synthetic MNE populations calibrated strictly to public OECD aggregate statistics. Not tax or legal advice.
 
+> **Correction, 25 December 2026.** The game model behind these results created world profit from nothing (+61%). The revenue figure of $1,941bn is withdrawn, H1 is not settled, and H2 and H3 stand. The tables below are kept as published. See [CORRECTIONS.md](CORRECTIONS.md).
+
 Generated: `2026-12-24T21:35:02Z` · Runtime: **`409.3 s`** (10 CPU threads, Priority-1, zero ZeroGPU burns, zero LLM calls).
 Frozen preregistration: `PREREG_V1.md` (tag `prereg-v1`, SHA-256 `96542fd00ee7780b…`).
 Population: **`N = 250,000`** synthetic MNEs (`1,514,637` active cells) across **`55`** jurisdictions.
